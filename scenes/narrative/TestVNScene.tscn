@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c6y0b5um747mn"]
+
+[ext_resource type="Texture2D" uid="uid://b0p5w8hh01ojf" path="res://assets/placeholder background/katanazeroref.png" id="1_g305p"]
+[ext_resource type="PackedScene" uid="uid://c2mkclxw71v1g" path="res://scenes/actors/player/character_placeholder.tscn" id="2_fjau0"]
+[ext_resource type="PackedScene" uid="uid://boqmjm5b2qj1f" path="res://scenes/ui/dialogue_ui.tscn" id="3_eggrx"]
+
+[node name="Node2D" type="Node2D" unique_id=152626342]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774874878]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2112880799]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_g305p")
+expand_mode = 1
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=503369706]
+
+[node name="Control" type="Control" parent="CanvasLayer2" unique_id=978513651]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CharacterPlaceholder" parent="CanvasLayer2/Control" unique_id=1552844614 instance=ExtResource("2_fjau0")]
+position = Vector2(8, -195)
+scale = Vector2(2, 2)
+
+[node name="DialogueUI" parent="CanvasLayer2" unique_id=323302861 instance=ExtResource("3_eggrx")]

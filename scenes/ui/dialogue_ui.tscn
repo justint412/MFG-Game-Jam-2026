@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://boqmjm5b2qj1f"]
+
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/new_theme.tres" id="1_y3syv"]
+
+[sub_resource type="FontFile" id="FontFile_r4llx"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/25/0/ascent = 0.0
+cache/0/25/0/descent = 0.0
+cache/0/25/0/underline_position = 0.0
+cache/0/25/0/underline_thickness = 0.0
+cache/0/25/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_x7vrs"]
+font = SubResource("FontFile_r4llx")
+font_size = 25
+
+[node name="DialogueUI" type="Control" unique_id=323302861]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y3syv")
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=2106189095]
+custom_minimum_size = Vector2(0, 175)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -177.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogueBox" unique_id=681587991]
+layout_mode = 2
+bbcode_enabled = true
+text = "This is a line of [shake]dialogue[shake]"
+
+[node name="SpeakerBox" type="Control" parent="." unique_id=1091351747]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -227.0
+offset_right = 197.0
+offset_bottom = -177.0
+grow_vertical = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="SpeakerBox" unique_id=2137486287]
+position = Vector2(3, 0)
+color = Color(0.42745098, 0.0627451, 0.5764706, 0.19607843)
+polygon = PackedVector2Array(0, 0, 180, 0, 200, 50, 0, 50)
+
+[node name="Label" type="Label" parent="SpeakerBox" unique_id=1298120063]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -11.5
+offset_right = 23.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Name"
+label_settings = SubResource("LabelSettings_x7vrs")
+
+[node name="Control" type="Control" parent="." unique_id=1628672318]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="Control" unique_id=925171366]
+position = Vector2(-17, -13)
+polygon = PackedVector2Array(0, 0, 40, 20, 0, 40)
