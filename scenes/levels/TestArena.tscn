@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c0khwndhdplse"]
+
+[ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
+[ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_nangi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
+size = Vector2(1200, 40)
+
+[node name="TestArena" type="Node2D" unique_id=1117758012]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1837984369]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1467989904]
+shape = SubResource("RectangleShape2D_5sytx")
+
+[node name="ColorRect" type="ColorRect" parent="Floor/CollisionShape2D" unique_id=1435960927]
+offset_left = -600.0
+offset_top = -20.0
+offset_right = 600.0
+offset_bottom = 20.0
+color = Color(0.47928804, 0.7012265, 0.9999928, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
+position = Vector2(-35, -168)
+
+[node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_nangi")]
+position = Vector2(231, -419)

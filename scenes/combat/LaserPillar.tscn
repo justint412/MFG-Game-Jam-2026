@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://q4boasbk3p7g"]
+
+[ext_resource type="Script" uid="uid://7861feaf30mq" path="res://scenes/combat/laser_pillar.gd" id="1_abx3d"]
+[ext_resource type="Script" uid="uid://pr42shxo03lp" path="res://components/hitbox_component.gd" id="2_eh1sw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
+size = Vector2(40, 400)
+
+[node name="LaserPillar" type="Node2D" unique_id=1153798899]
+script = ExtResource("1_abx3d")
+
+[node name="TelegraphVisual" type="ColorRect" parent="." unique_id=1471689079]
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 400.0
+color = Color(1, 1, 0, 0.36078432)
+
+[node name="BeamVisual" type="ColorRect" parent="." unique_id=452623282]
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 400.0
+color = Color(1, 0, 0, 0.7019608)
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1745952710]
+script = ExtResource("2_eh1sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=2037615038]
+position = Vector2(0, 200)
+shape = SubResource("RectangleShape2D_5sytx")
