@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://c2mkclxw71v1g"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4w0y5"]
-load_path = "res://.godot/imported/GluonPlaceholder.png-d8fbd83f5f0110c42c06597cc15ce00a.ctex"
+[ext_resource type="Texture2D" uid="uid://4y105fp0iund" path="res://scenes/actors/player/gluon_transparent.png" id="1_enb74"]
 
 [node name="CharacterPlaceholder" type="Node2D" unique_id=1552844614]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=179591997]
 scale = Vector2(0.3713267, 0.39358103)
-texture = SubResource("CompressedTexture2D_4w0y5")
+texture = ExtResource("1_enb74")
