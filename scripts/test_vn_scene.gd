@@ -1,23 +1,32 @@
 extends Node2D
 
-@onready var character = %CharacterPlaceholder
+@onready var character = %VNCharacterSprite
 @onready var dialogue_ui = %DialogueUI
+
+
+var dialogue_index : int = 0
 
 const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
-	"Gluon: Meowdy",
+	"Gluon: Hello!!!! My name is Verity. Your personal helper friend.",
 	"Dullahan: .....",
-	"Gluon: Well, that's not nice seeing that you were my former body",
+	"Gluon: Ask me anything. My name is Verity.",
 	"Dullahan: ..",
-	"Gluon: Not particularly" 
+	"Gluon: my bad",
+	"Dullahan: .......................",
+	"Gluon: The Capital of France. Well that's easy its Paris!!"
 	]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#process the first line of dialogue
-	process_line(parse_line(dialogue_lines[0]))
+	dialogue_index = 0
+	process_current_line()
 	
 func _input(event):
-	pass
+	if event.is_action_pressed("next_line"):
+		if dialogue_index < len(dialogue_lines) - 1:
+			dialogue_index +=1
+			process_current_line()
 	
 
 func parse_line(line: String):
@@ -27,6 +36,10 @@ func parse_line(line: String):
 		"speaker_name": line_info[0],
 		"dialogue_line": line_info[1]
 	}
-func process_line(line_info: Dictionary):
-	dialogue_ui.speaker_name.text = line_info["speaker_name"]
-	dialogue_ui.dialogue_line.text = line_info["dialogue_line"]
+func process_current_line():
+	var line = dialogue_lines[dialogue_index]
+	var line_info = parse_line(line)
+	var character_name = Character.get_enum_from_string(line_info["speaker_name"])
+	dialogue_ui.change_line(character_name, line_info["dialogue_line"])
+	character.change_character(line_info["speaker_name"])
+	
