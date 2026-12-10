@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://crb7lkmq7wr6"]
+
+[ext_resource type="Script" uid="uid://dnng7khstjmx5" path="res://scenes/ui/settings.gd" id="1_8wfqe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
+
+[node name="settings" type="Control" unique_id=1370608062]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9979424, 1)
+script = ExtResource("1_8wfqe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1144914152]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1543966773]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=462505146]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 80
+text = "Audio"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=1462235565]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+
+[node name="MasterVolumeSlider" type="HSlider" parent="VBoxContainer/VBoxContainer/MarginContainer" unique_id=157723047]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=784529199]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
+text = "Return"
+
+[connection signal="value_changed" from="VBoxContainer/VBoxContainer/MarginContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]

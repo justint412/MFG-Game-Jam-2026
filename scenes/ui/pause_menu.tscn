@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://y5d8hxg8vk7b"]
+
+[ext_resource type="Script" uid="uid://cvbvp4j4h65j1" path="res://scenes/ui/pause_menu.gd" id="1_6tw0m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pu0qw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6tw0m"]
+
+[node name="pause_menu" type="Control" unique_id=92300820]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_6tw0m")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2076091982]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=940965395]
+layout_mode = 2
+theme_override_constants/separation = 41
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2018480627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "Game Title"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1139617407]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Resume" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1592613077]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pu0qw")
+text = "Resume"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1535694200]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6tw0m")
+text = "Quit"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Resume" to="CenterContainer/VBoxContainer/VBoxContainer/Quit" method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Quit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Quit" to="CenterContainer/VBoxContainer/VBoxContainer/Quit" method="_on_pressed"]

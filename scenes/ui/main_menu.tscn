@@ -1,23 +1,32 @@
 [gd_scene format=3 uid="uid://i8c14jrjxiq8"]
 
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="1_fe2o3"]
 [ext_resource type="Script" uid="uid://b0gsuco1w0yk8" path="res://scenes/ui/main_menu.gd" id="1_sl1te"]
 
-[node name="User Interface" type="Control" unique_id=2136910793]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_urpl6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kssiq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
+
+[node name="main_menu" type="Control" unique_id=2136910793]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_fe2o3")
 script = ExtResource("1_sl1te")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=316317456]
-layout_mode = 0
-offset_left = 387.00003
-offset_top = 95.0
-offset_right = 471.00003
-offset_bottom = 225.0
-scale = Vector2(6.351459, 4.035062)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1318537395]
 layout_mode = 2
@@ -25,6 +34,7 @@ theme_override_constants/separation = 41
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=214623589]
 layout_mode = 2
+theme_override_font_sizes/font_size = 200
 text = "Game Title"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1682520657]
@@ -34,12 +44,23 @@ size_flags_horizontal = 4
 [node name="Play" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1975775257]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_urpl6")
 text = "Play"
 
 [node name="Exit" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=813129715]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kssiq")
 text = "Exit"
+
+[node name="Credits" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=290541187]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
+text = "Credits"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
