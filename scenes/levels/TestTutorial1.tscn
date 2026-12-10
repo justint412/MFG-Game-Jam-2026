@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="1_r5atf"]
 [ext_resource type="PackedScene" uid="uid://cdlqb1ngymvtv" path="res://scenes/combat/LaserPillarSolid.tscn" id="2_fifu2"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_5p8d2"]
+[ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="4_fifu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ei3a0"]
 size = Vector2(23, 352)
@@ -226,3 +227,7 @@ telegraph_duration = 0.25
 position = Vector2(4922, -421)
 attack_interval = 0.25
 telegraph_duration = 0.25
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=952396296]
+
+[node name="pause_menu" parent="CanvasLayer" unique_id=92300820 instance=ExtResource("4_fifu2")]

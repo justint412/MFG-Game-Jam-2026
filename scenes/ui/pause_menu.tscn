@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://y5d8hxg8vk7b"]
 
 [ext_resource type="Script" uid="uid://cvbvp4j4h65j1" path="res://scenes/ui/pause_menu.gd" id="1_6tw0m"]
+[ext_resource type="PackedScene" uid="uid://crb7lkmq7wr6" path="res://scenes/ui/settings.tscn" id="2_0lmf7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pu0qw"]
 
@@ -38,20 +41,34 @@ text = "Game Title"
 layout_mode = 2
 size_flags_horizontal = 4
 
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1928792]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
+text = "Settings"
+
 [node name="Resume" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1592613077]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_pu0qw")
 text = "Resume"
+flat = true
 
 [node name="Quit" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1535694200]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_6tw0m")
 text = "Quit"
+flat = true
 
+[node name="settings" parent="." unique_id=1370608062 instance=ExtResource("2_0lmf7")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Resume" to="CenterContainer/VBoxContainer/VBoxContainer/Quit" method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/VBoxContainer/Quit" to="." method="_on_exit_pressed"]
