@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://56o4bs568u3j"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xqc3a"]
-load_path = "res://.godot/imported/dullahan.png-8ff2563fff5af7e26ae64d6c697cc200.ctex"
+[ext_resource type="Texture2D" uid="uid://2wc06188arpj" path="res://scenes/actors/boss/dullahan.png" id="1_cj5st"]
 
 [node name="CharacterPlaceholder" type="Node2D" unique_id=2124526198]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=32268845]
 scale = Vector2(0.3713267, 0.39358103)
-texture = SubResource("CompressedTexture2D_xqc3a")
+texture = ExtResource("1_cj5st")

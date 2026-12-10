@@ -3,33 +3,10 @@
 [ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="1_y3syv"]
 [ext_resource type="Script" uid="uid://dyotqfrod50rm" path="res://scripts/dialogue_ui.gd" id="2_sd0pw"]
 [ext_resource type="Script" uid="uid://bfj0kkvcpk1ae" path="res://scripts/text_blip_sound.gd" id="3_ysedr"]
-
-[sub_resource type="FontFile" id="FontFile_r4llx"]
-subpixel_positioning = 0
-msdf_pixel_range = 14
-msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/25/0/ascent = 0.0
-cache/0/25/0/descent = 0.0
-cache/0/25/0/underline_position = 0.0
-cache/0/25/0/underline_thickness = 0.0
-cache/0/25/0/scale = 1.0
+[ext_resource type="FontFile" uid="uid://biullrb7yfj22" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="4_awmck"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x7vrs"]
-font = SubResource("FontFile_r4llx")
+font = ExtResource("4_awmck")
 font_size = 25
 
 [node name="DialogueUI" type="Control" unique_id=323302861]
@@ -84,6 +61,7 @@ offset_top = -227.0
 offset_right = 197.0
 offset_bottom = -177.0
 grow_vertical = 0
+theme = ExtResource("1_y3syv")
 
 [node name="Polygon2D" type="Polygon2D" parent="SpeakerBox" unique_id=2137486287]
 position = Vector2(3, 0)

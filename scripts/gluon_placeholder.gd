@@ -11,4 +11,6 @@ func change_character(character_name: String) -> void:
 	var id = Character.get_enum_from_string(character_name)
 	if id == -1:
 		return
+	var details = Character.CHARACTER_DETAILS[id]
 	sprite.texture = Character.CHARACTER_DETAILS[id]["sprite_frames"]
+	sprite.position = details.get("offset", Vector2.ZERO)

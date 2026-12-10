@@ -10,11 +10,13 @@ const CHARACTER_DETAILS : Dictionary = {
 	Name.GLUON: {
 		"name": "Gluon",
 		"designation": "thing",
+		"offset": Vector2(0,0),
 		"sprite_frames": preload("res://scenes/actors/player/GLUON.png")
 	},
 	Name.DULLAHAN: {
 		"name": "Dullahan",
 		"designation": "thing",
+		"offset": Vector2(15, 20),
 		"sprite_frames": preload("res://scenes/actors/boss/dullahan.png")
 	}
 }

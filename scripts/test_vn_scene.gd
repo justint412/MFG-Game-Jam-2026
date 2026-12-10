@@ -10,9 +10,9 @@ const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
 	"Gluon: Hello!!!! My name is Verity. Your personal helper friend.",
 	"Dullahan: .....",
-	"Gluon: Ask me anything. My name is Verity.",
+	"Gluon: Ask me anything. I know everything!!!!.",
 	"Dullahan: ..",
-	"Gluon: my bad",
+	"Gluon: What does the cow say??? Moo moo mooooooooo!!!!",
 	"Dullahan: .......................",
 	"Gluon: The Capital of France. Well that's easy its Paris!!"
 	]
