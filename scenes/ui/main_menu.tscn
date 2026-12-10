@@ -44,20 +44,21 @@ size_flags_horizontal = 4
 [node name="Play" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1975775257]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_urpl6")
 text = "Play"
 
 [node name="Exit" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=813129715]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kssiq")
 text = "Exit"
 
 [node name="Credits" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=290541187]
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
 text = "Credits"
 

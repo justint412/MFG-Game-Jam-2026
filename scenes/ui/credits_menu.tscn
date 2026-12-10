@@ -42,8 +42,10 @@ text = "[center][b]Credits[/b][/center]
 fit_content = true
 
 [node name="Return" type="Button" parent="ScrollContainer/CenterContainer/VBoxContainer" unique_id=2038240757]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
 text = "Return"
 
