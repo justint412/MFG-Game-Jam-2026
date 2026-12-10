@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://56o4bs568u3j"]
+
+[ext_resource type="Texture2D" uid="uid://d4iji73rtjqiu" path="res://scenes/actors/boss/dullahan.png" id="1_30cla"]
+
+[node name="CharacterPlaceholder" type="Node2D" unique_id=2124526198]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=32268845]
+scale = Vector2(0.3713267, 0.39358103)
+texture = ExtResource("1_30cla")
