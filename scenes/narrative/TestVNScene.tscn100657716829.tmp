@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c6y0b5um747mn"]
+
+[ext_resource type="Script" uid="uid://bawy6mflkyar0" path="res://scripts/test_vn_scene.gd" id="1_fjau0"]
+[ext_resource type="Texture2D" uid="uid://b0p5w8hh01ojf" path="res://assets/placeholder background/katanazeroref.png" id="1_g305p"]
+[ext_resource type="PackedScene" uid="uid://c2mkclxw71v1g" path="res://scenes/actors/player/VNCharacterSpriteGluon.tscn" id="2_fjau0"]
+[ext_resource type="PackedScene" uid="uid://boqmjm5b2qj1f" path="res://scenes/ui/dialogue_ui.tscn" id="3_eggrx"]
+[ext_resource type="AudioStream" uid="uid://cmogrhx4pjitu" path="res://assets/audio/music/test_music/vn mode_test.ogg" id="5_eggrx"]
+
+[node name="MainScene" type="Node2D" unique_id=152626342]
+script = ExtResource("1_fjau0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774874878]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2112880799]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_g305p")
+expand_mode = 1
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=503369706]
+
+[node name="Control" type="Control" parent="CanvasLayer2" unique_id=978513651]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VNCharacterSprite" parent="CanvasLayer2/Control" unique_id=1552844614 instance=ExtResource("2_fjau0")]
+unique_name_in_owner = true
+position = Vector2(-113, -239.99998)
+scale = Vector2(3, 3)
+
+[node name="DialogueUI" parent="CanvasLayer2" unique_id=323302861 instance=ExtResource("3_eggrx")]
+unique_name_in_owner = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=938076725]
+stream = ExtResource("5_eggrx")
+volume_db = -11.86
+autoplay = true
+parameters/looping = true

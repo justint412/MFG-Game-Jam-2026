@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4y105fp0iund"
-path="res://.godot/imported/gluon_transparent.png-fb158169ca1c64b6ece03680e4977a50.ctex"
+uid="uid://d4iji73rtjqiu"
+path="res://.godot/imported/dullahan.png-8ff2563fff5af7e26ae64d6c697cc200.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/actors/player/gluon_transparent.png"
-dest_files=["res://.godot/imported/gluon_transparent.png-fb158169ca1c64b6ece03680e4977a50.ctex"]
+source_file="res://scenes/actors/boss/dullahan.png"
+dest_files=["res://.godot/imported/dullahan.png-8ff2563fff5af7e26ae64d6c697cc200.ctex"]
 
 [params]
 

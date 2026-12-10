@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c2mkclxw71v1g"]
+
+[ext_resource type="Script" uid="uid://bl7tlu2n5jqqm" path="res://scripts/gluon_placeholder.gd" id="1_u25yr"]
+[ext_resource type="Texture2D" uid="uid://brs01u5fktrd1" path="res://scenes/actors/player/GLUON.png" id="2_ktpws"]
+
+[node name="VNCharacterSprite" type="Node2D" unique_id=1552844614]
+script = ExtResource("1_u25yr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=179591997]
+scale = Vector2(0.3713267, 0.39358103)
+texture = ExtResource("2_ktpws")
