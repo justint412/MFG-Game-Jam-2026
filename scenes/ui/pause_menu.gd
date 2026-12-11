@@ -26,7 +26,6 @@ func _on_exit_pressed() -> void:
 func toggle_pause() -> void:
 	get_tree().paused = not get_tree().paused
 	visible = get_tree().paused
-	music_player.stream_paused = true
 
 
 func _on_settings_pressed() -> void:

@@ -12,6 +12,7 @@ border_width_top = 1
 border_color = Color(0.42745098, 0.0627451, 0.5764706, 0.19607843)
 
 [resource]
+default_font = ExtResource("1_m88ec")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_p3my5")
 RichTextLabel/font_sizes/normal_font_size = 30
 RichTextLabel/fonts/normal_font = ExtResource("1_m88ec")

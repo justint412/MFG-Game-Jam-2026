@@ -52,5 +52,6 @@ autoplay = true
 parameters/looping = true
 
 [node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=1506164878]
+visible = false
 
 [node name="pause_menu" parent="CanvasLayer4" unique_id=92300820 instance=ExtResource("7_b4e7m")]

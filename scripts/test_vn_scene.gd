@@ -10,11 +10,11 @@ const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
 	"Gluon: Hello!!!! My name is Verity. Your personal helper friend.",
 	"Dullahan: .....",
-	"Gluon: Ask me anything. I know everything!!!!.",
-	"Dullahan: ..",
+	"Gluon: Ask me anything. I know everything!!!!",
+	"Dullahan: ..........................",
 	"Gluon: What does the cow say??? Moo moo mooooooooo!!!!",
 	"Dullahan: .......................",
-	"Gluon: The Capital of France. Well that's easy its Paris!!"
+	"Gluon: The capital of France? Well that's easy its Paris!!",
 	]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
