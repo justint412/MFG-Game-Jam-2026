@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://3ljwck0317lp"]
+
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="1_c6vh4"]
+[ext_resource type="Script" uid="uid://38mgru3oivgw" path="res://scenes/ui/credits_menu.gd" id="2_41cr8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
+
+[node name="credits_menu" type="Control" unique_id=585592488]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_c6vh4")
+script = ExtResource("2_41cr8")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2087810065]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="ScrollContainer" unique_id=862408085]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/CenterContainer" unique_id=1832484219]
+layout_mode = 2
+theme_override_constants/separation = 200
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScrollContainer/CenterContainer/VBoxContainer" unique_id=1292437789]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 200
+theme_override_font_sizes/bold_font_size = 200
+bbcode_enabled = true
+text = "[center][b]Credits[/b][/center]
+"
+fit_content = true
+
+[node name="Return" type="Button" parent="ScrollContainer/CenterContainer/VBoxContainer" unique_id=2038240757]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")
+text = "Return"
+
+[connection signal="pressed" from="ScrollContainer/CenterContainer/VBoxContainer/Return" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ScrollContainer/CenterContainer/VBoxContainer/Return" to="." method="_on_return_pressed"]

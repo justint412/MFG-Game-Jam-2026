@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://bthjupiu1dgce"]
+
+[ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="1_0ekl4"]
+[ext_resource type="PackedScene" uid="uid://cdlqb1ngymvtv" path="res://scenes/combat/LaserPillarSolid.tscn" id="2_6reaj"]
+[ext_resource type="PackedScene" uid="uid://d3iyjxf7f2f0t" path="res://assets/sprites/environment/Platform.tscn" id="3_pjuyg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3muo"]
+size = Vector2(23, 702)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ge13n"]
+size = Vector2(132.09262, 23.197577)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ei3a0"]
+size = Vector2(4654, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6phrm"]
+size = Vector2(68, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oujln"]
+size = Vector2(93, 148.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k37tj"]
+size = Vector2(92.5, 151.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5cvow"]
+size = Vector2(39.5, 40)
+
+[node name="TestTutorial2" type="Node2D" unique_id=1864702780]
+
+[node name="Player" parent="." unique_id=1901235005 groups=["Player"] instance=ExtResource("1_0ekl4")]
+position = Vector2(-1, -575)
+
+[node name="Terrain" type="StaticBody2D" parent="." unique_id=236099813]
+
+[node name="LeftWall - 1" type="CollisionShape2D" parent="Terrain" unique_id=336433719]
+position = Vector2(-183.5, -352)
+shape = SubResource("RectangleShape2D_b3muo")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/LeftWall - 1" unique_id=332479639]
+offset_left = -11.5
+offset_top = -351.0
+offset_right = 11.5
+offset_bottom = 351.0
+color = Color(0, 0, 0, 1)
+
+[node name="LeftWall - 2" type="CollisionShape2D" parent="Terrain" unique_id=814614547]
+position = Vector2(-116.766426, 15.890614)
+rotation = 0.43633235
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_ge13n")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain" unique_id=12934808]
+offset_left = -172.0
+offset_top = -23.0
+offset_right = -39.225204
+offset_bottom = 1.0
+rotation = 0.43633232
+color = Color(0, 0, 0, 1)
+
+[node name="Floor - 1" type="CollisionShape2D" parent="Terrain" unique_id=340767723]
+position = Vector2(2266, 44)
+shape = SubResource("RectangleShape2D_ei3a0")
+
+[node name="ColorRect2" type="ColorRect" parent="Terrain" unique_id=594006474]
+offset_left = -62.0
+offset_top = 33.0
+offset_right = 4593.0
+offset_bottom = 55.0
+color = Color(0, 0, 0, 1)
+
+[node name="Platform -1" type="CollisionShape2D" parent="Terrain" unique_id=1371168324]
+position = Vector2(644, -6.5)
+shape = SubResource("RectangleShape2D_6phrm")
+
+[node name="ColorRect3" type="ColorRect" parent="Terrain/Platform -1" unique_id=637990358]
+offset_left = -34.0
+offset_top = -39.5
+offset_right = 34.0
+offset_bottom = 39.5
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain" unique_id=130540368]
+position = Vector2(841.5, -41.25)
+shape = SubResource("RectangleShape2D_oujln")
+
+[node name="ColorRect4" type="ColorRect" parent="Terrain/CollisionShape2D" unique_id=279677030]
+offset_left = -46.5
+offset_top = -74.75
+offset_right = 46.5
+offset_bottom = 74.25
+color = Color(0, 0, 0, 1)
+
+[node name="Platform" parent="Terrain" unique_id=260787981 instance=ExtResource("3_pjuyg")]
+
+[node name="ColorRect3" type="ColorRect" parent="Terrain" unique_id=169705073]
+offset_left = 2889.0
+offset_top = -116.0
+offset_right = 2982.0
+offset_bottom = 33.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Terrain" unique_id=1887477341]
+position = Vector2(2935.75, -40.75)
+shape = SubResource("RectangleShape2D_k37tj")
+
+[node name="ColorRect4" type="ColorRect" parent="Terrain" unique_id=1477064611]
+z_index = 1
+offset_left = 1588.0
+offset_top = -300.0
+offset_right = 1628.0
+offset_bottom = -260.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Terrain" unique_id=1984981387]
+position = Vector2(1608.25, -280)
+shape = SubResource("RectangleShape2D_5cvow")
+
+[node name="PitHazard" parent="." unique_id=1530877009 instance=ExtResource("2_6reaj")]
+position = Vector2(2889, -20)
+rotation = 1.5707964
+scale = Vector2(1, 5)
+
+[node name="LaserPillarSolid" parent="." unique_id=1810276818 instance=ExtResource("2_6reaj")]
+position = Vector2(1259, -168)
+scale = Vector2(1, 0.5)
+
+[node name="LaserPillarSolid2" parent="." unique_id=1828858632 instance=ExtResource("2_6reaj")]
+position = Vector2(1910, -167)
+scale = Vector2(1, 0.5)
+
+[node name="LaserPillarSolid3" parent="." unique_id=348413565 instance=ExtResource("2_6reaj")]
+position = Vector2(1608, -300)
+scale = Vector2(1, 0.5)
