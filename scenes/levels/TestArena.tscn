@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_nangi"]
 [ext_resource type="PackedScene" uid="uid://dd2ticfhnuekr" path="res://scenes/actors/boss/attacks/boss_sword_swing.tscn" id="4_t3fia"]
+[ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(1200, 40)
@@ -58,5 +59,7 @@ entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_botaj"), SubResou
 [node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_nangi")]
 position = Vector2(-327, -420)
 damage_amount = 1
+
+[node name="PlayerHud" parent="." unique_id=55318552 instance=ExtResource("6_knnkj")]
 
 [editable path="Boss"]

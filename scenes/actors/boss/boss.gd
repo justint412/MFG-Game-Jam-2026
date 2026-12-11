@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var hurtbox_component: HurtboxComponent = $HurtboxComponent
 @onready var hit_flash_component: HitFlashComponent = $HitFlashComponent
 
+signal boss_died
+
 ## health signals
 func _ready() -> void:
 	health_component.damaged.connect(_on_health_component_damaged)
@@ -19,7 +21,7 @@ func _on_health_component_damaged(actual_amount: int, current_health: int, maxim
 
 ## Placeholder death handler
 func _on_health_component_died() -> void:
-	print("Boss defeated")
+	boss_died.emit()
 
 ## DEBUG: check if conductor  is ticking
 func _on_beat_hit(beat_number: int) -> void:

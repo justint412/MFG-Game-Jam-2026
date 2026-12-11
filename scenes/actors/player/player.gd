@@ -33,6 +33,7 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 
 ## Emitted every frame stamina changes. Hook a stamina bar up to this.
 signal stamina_changed(current_stamina: float, maximum_stamina: float)
+signal player_died
 
 
 @onready var health_component: HealthComponent = $HealthComponent
@@ -299,6 +300,7 @@ func _spawn_health_orbs(orb_count: int, attack_direction: Vector2) -> void:
 ## play on death thing, LATER WE'LL HAVE A DEATH SCREEN OR SOMETHING
 func _on_health_component_died() -> void:
 	print("Player died")
+	player_died.emit()
 
 # Debug
 
