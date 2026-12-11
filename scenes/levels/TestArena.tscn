@@ -45,6 +45,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
 position = Vector2(2, -109)
+scale = Vector2(0.3, 0.3)
 
 [node name="Boss" parent="." unique_id=626359558 instance=ExtResource("2_og7a8")]
 position = Vector2(332, -82)

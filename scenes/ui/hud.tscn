@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://c4gwscfsmsdfg"]
+
+[ext_resource type="Script" uid="uid://b84v88yf4bwn1" path="res://scripts/hud.gd" id="1_bo48s"]
+[ext_resource type="Texture2D" uid="uid://brs01u5fktrd1" path="res://scenes/actors/player/GLUON.png" id="2_8qguk"]
+[ext_resource type="Texture2D" uid="uid://wawksw1eg0yb" path="res://assets/sprites/ui/slime_transparent.png" id="3_136eg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1mn0d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tx83t"]
+bg_color = Color(0.08887189, 0.021530498, 0.29841033, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hndd0"]
+bg_color = Color(0.15313372, 0.32117942, 0.18326613, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="Control" unique_id=1549216434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bo48s")
+
+[node name="PlayerPanel" type="PanelContainer" parent="." unique_id=1562823577]
+layout_mode = 1
+offset_left = 37.0
+offset_top = -64.0
+offset_right = 2513.0
+offset_bottom = 238.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1mn0d")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerPanel" unique_id=1094123094]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PortraitFrame" type="PanelContainer" parent="PlayerPanel/HBoxContainer" unique_id=532121256]
+custom_minimum_size = Vector2(88, 88)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_tx83t")
+
+[node name="Portrait" type="TextureRect" parent="PlayerPanel/HBoxContainer/PortraitFrame" unique_id=716628008]
+layout_mode = 2
+texture = ExtResource("2_8qguk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stats" type="VBoxContainer" parent="PlayerPanel/HBoxContainer" unique_id=1974910736]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="HealthRow" type="HBoxContainer" parent="PlayerPanel/HBoxContainer/Stats" unique_id=1240966403]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SlimeHealthTexture" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=2129794280]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture2" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=711644222]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture3" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=1255111419]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture4" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=24368480]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture5" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=2087963400]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture6" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=1928785663]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture7" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=1797085004]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture8" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=1327559871]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture9" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=1945121787]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlimeHealthTexture10" type="TextureRect" parent="PlayerPanel/HBoxContainer/Stats/HealthRow" unique_id=896436547]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_136eg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StaminaBar" type="ProgressBar" parent="PlayerPanel/HBoxContainer/Stats" unique_id=2087746010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(494, 12)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_hndd0")
+value = 100.0
+show_percentage = false

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://b78ylilc1s7pl"]
 
 [ext_resource type="Script" uid="uid://bgicgnw6gdmby" path="res://scenes/ui/player_hud.gd" id="1_e6e0b"]
+[ext_resource type="PackedScene" uid="uid://c4gwscfsmsdfg" path="res://scenes/ui/hud.tscn" id="2_31ty4"]
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=55318552]
 script = ExtResource("1_e6e0b")
+
+[node name="HUD" parent="." unique_id=1549216434 instance=ExtResource("2_31ty4")]
+unique_name_in_owner = true

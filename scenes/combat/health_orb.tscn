@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://yo3iipyrl8fa"]
 
 [ext_resource type="Script" uid="uid://bwhym46pwnaln" path="res://scenes/combat/health_orb.gd" id="1_wxhha"]
+[ext_resource type="Texture2D" uid="uid://wawksw1eg0yb" path="res://assets/sprites/ui/slime_transparent.png" id="2_bj6tc"]
 [ext_resource type="Script" uid="uid://diy43kwqp52um" path="res://components/hurtbox_component.gd" id="3_bj6tc"]
 [ext_resource type="Script" uid="uid://didkc40uqp1fl" path="res://components/health_component.gd" id="4_st4mq"]
 
@@ -18,8 +19,8 @@ collision_layer = 0
 script = ExtResource("1_wxhha")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=336705405]
-visible = false
 scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bj6tc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069144813]
 shape = SubResource("CircleShape2D_qkqkh")

@@ -13,11 +13,16 @@ func _ready() -> void:
 	boss.health_component.healed.connect(_on_boss_health_changed)
 	boss.boss_died.connect(_on_boss_died)
 
-func _on_stamina_changed(_current_stamina: float, _maximum_stamina: float) -> void:
-	pass
+# Start the HUD full
+	var health = player.health_component
+	%HUD.set_health(health.current_health, health.maximum_health)
+	%HUD.set_stamina(player.max_stamina, player.max_stamina)
 
-func _on_player_health_changed(_actual_amount: int, _current_health: int, _maximum_health: int) -> void:
-	pass
+func _on_stamina_changed(current_stamina: float, maximum_stamina: float) -> void:
+	%HUD.set_stamina(current_stamina, maximum_stamina)
+
+func _on_player_health_changed(_actual_amount: int, current_health: int, maximum_health: int) -> void:
+	%HUD.set_health(current_health, maximum_health)
 
 func _on_player_died() -> void:
 	pass
