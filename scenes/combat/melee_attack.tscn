@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://db3coxutdnfx5"]
+
+[ext_resource type="Script" uid="uid://cvjte4jyivy2m" path="res://scenes/combat/melee_attack.gd" id="1_go3mv"]
+[ext_resource type="Script" uid="uid://pr42shxo03lp" path="res://components/hitbox_component.gd" id="2_ii7jd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
+size = Vector2(60, 40)
+
+[node name="MeleeAttack" type="Node2D" unique_id=965121431]
+script = ExtResource("1_go3mv")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=922414773]
+collision_layer = 4
+collision_mask = 64
+script = ExtResource("2_ii7jd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1342198247]
+position = Vector2(40, 0)
+shape = SubResource("RectangleShape2D_5sytx")
+
+[node name="PhaseTimer" type="Timer" parent="." unique_id=1527783637]

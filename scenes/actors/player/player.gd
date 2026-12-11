@@ -1,7 +1,11 @@
-## Player orchestrator. Handles movement, block/parry, and
+## Player orchestrator. Handles movement, block/parry, dash, stamina, and
 ## spawning health orbs when damaged. Combat math lives in components.
 class_name Player
 extends CharacterBody2D
+
+
+## Player states for available actions
+enum PlayerState { IDLE, BLOCKING, DASHING }
 
 
 ## Movement vars
@@ -10,48 +14,71 @@ const JUMP_VELOCITY: float = -520.0
 const GRAVITY: float = 1400.0
 const CROUCH_SPEED_MULTIPLIER: float = 0.4
 
-## Damage subtracted from each hit while a normal block is held (not a parry).
+
 @export var block_flat_reduction: int = 1
-
-## Blockable arc
 @export var block_arc_degrees: float = 120.0
-
-## Seconds after pressing Block during which a hit is treated as a parry.
 @export var parry_window_seconds: float = 0.2
-
-## The orb scene spawned for each point of health lost. Assign in the Inspector.
 @export var health_orb_scene: PackedScene
+@export var dash_speed: float = 800.0
+@export var dash_duration: float = 0.15
+@export var max_stamina: float = 100.0
+@export var stamina_regen_per_second: float = 30.0
+@export var block_press_cost: float = 10.0
+@export var block_drain_per_second: float = 5.0
+@export var dash_cost: float = 20.0
+@export var melee_attack_scene: PackedScene
+@export var attack_cost: float = 10.0
+@export var attack_cooldown_time: float = 0.2
+
+
+## Emitted every frame stamina changes. Hook a stamina bar up to this.
+signal stamina_changed(current_stamina: float, maximum_stamina: float)
+
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hurtbox_component: HurtboxComponent = $HurtboxComponent
 @onready var parry_window_timer: Timer = $ParryWindowTimer
+@onready var attack_cooldown_timer: Timer = $AttackCooldownTimer
 
-var is_blocking: bool = false
+
+var current_state: PlayerState = PlayerState.IDLE
+var stamina: float = 0.0
 var is_within_parry_window: bool = false
-
-## Last valid facing direction, used as a fallback when the mouse overlaps
-## the player exactly and direction cannot be derived.
+var _last_damage_direction: Vector2 = Vector2.ZERO
 var _last_valid_facing: Vector2 = Vector2.RIGHT
+var _dash_velocity: Vector2 = Vector2.ZERO
+var _dash_time_remaining: float = 0.0
 
-## Wires component signals and configures the parry timer.
+## Wires component signals and configures default player vals
 func _ready() -> void:
+	stamina = max_stamina
 	health_component.damaged.connect(_on_health_component_damaged)
 	health_component.died.connect(_on_health_component_died)
 	parry_window_timer.one_shot = true
 	parry_window_timer.wait_time = parry_window_seconds
 	parry_window_timer.timeout.connect(_on_parry_window_timer_timeout)
+	attack_cooldown_timer.one_shot = true
+	attack_cooldown_timer.wait_time = attack_cooldown_time
 
-## Routes input events. Block is press/release (not held-polled)
+## Routes input events. Block is press/release (not held)
 ## because the parry window starts on the initial press.
+## Dash is a once per press thing.
 func _unhandled_input(event: InputEvent) -> void:
 	_handle_block_input(event)
+	_handle_dash_input(event)
 	_handle_debug_input(event)
+	_handle_attack_input(event)
 
-## per tick movement stuff
+## per tick movement stuff. Dashing skips jump and horizontal movement
+## so the dash velocity is preserved for its full duration.
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
-	_handle_jump()
-	_handle_horizontal_movement()
+	_update_stamina(delta)
+	if current_state == PlayerState.DASHING:
+		_update_dash(delta)
+	else:
+		_handle_jump()
+		_handle_horizontal_movement()
 	move_and_slide()
 
 # Movement
@@ -61,14 +88,13 @@ func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 
-## Sets upward velocity on a fresh jump press while grounded.
+## Sets upward velocity on a fresh jump press.
 func _handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 ## Sets horizontal velocity, slowed while crouching.
 func _handle_horizontal_movement() -> void:
-	print("input: ", Input.get_axis("move_left", "move_right"))
 	var direction: float = Input.get_axis("move_left", "move_right")
 	var current_speed: float = SPEED
 	if Input.is_action_pressed("crouch") and is_on_floor():
@@ -77,17 +103,37 @@ func _handle_horizontal_movement() -> void:
 
 # Block / parry
 
-## Starts a parry window on block press and ends block state on release.
+## Routes block input to start/end handlers. Press starts block
+## (with parry window), release ends it.
 func _handle_block_input(event: InputEvent) -> void:
 	if event.is_action_pressed("block"):
-		is_blocking = true
-		is_within_parry_window = true
-		parry_window_timer.start()
+		_try_start_block()
 	elif event.is_action_released("block"):
-		is_blocking = false
-		is_within_parry_window = false
+		_try_end_block()
 
-## Closes the parry window. Still blocking if the button is held, just no parry.
+## Attempts to enter BLOCKING. Cancels a dash if one is in progress,
+## but only after confirming we can afford the block press.
+func _try_start_block() -> void:
+	if current_state == PlayerState.BLOCKING:
+		return
+	if stamina < block_press_cost:
+		return
+	if current_state == PlayerState.DASHING:
+		_end_dash()
+	stamina = maxf(0.0, stamina - block_press_cost)
+	stamina_changed.emit(stamina, max_stamina)
+	current_state = PlayerState.BLOCKING
+	is_within_parry_window = true
+	parry_window_timer.start()
+
+## Ends BLOCKING if we're currently in it
+func _try_end_block() -> void:
+	if current_state != PlayerState.BLOCKING:
+		return
+	current_state = PlayerState.IDLE
+	is_within_parry_window = false
+
+## Closes the parry window. Still blocking if the button is held
 func _on_parry_window_timer_timeout() -> void:
 	is_within_parry_window = false
 
@@ -100,7 +146,6 @@ func _get_facing_direction() -> Vector2:
 	return _last_valid_facing
 
 ## Returns true if incoming attack's origin is within block arc.
-## attack_origin_direction = -damage_data.direction = from player toward attacker.
 func _is_hit_within_block_arc(damage_data: DamageData) -> bool:
 	# Unset direction = blockable.
 	if damage_data.direction == Vector2.ZERO:
@@ -113,8 +158,10 @@ func _is_hit_within_block_arc(damage_data: DamageData) -> bool:
 ## Called by HurtboxComponent before damage is applied. True if the
 ## hit should be fully negated (parry, or fully-blocked small hit);
 ## otherwise block damage reduce damage_data.amount and returns false.
+## Only blocks when in BLOCKING state.
 func try_intercept_damage(damage_data: DamageData) -> bool:
-	if not is_blocking:
+	_last_damage_direction = damage_data.direction
+	if current_state != PlayerState.BLOCKING:
 		return false
 	if not _is_hit_within_block_arc(damage_data):
 		return false
@@ -123,24 +170,130 @@ func try_intercept_damage(damage_data: DamageData) -> bool:
 	damage_data.amount = maxi(0, damage_data.amount - block_flat_reduction)
 	return damage_data.amount == 0
 
+# Dash
+
+## Routes dash input
+func _handle_dash_input(event: InputEvent) -> void:
+	if event.is_action_pressed("dash"):
+		_try_start_dash()
+
+## Attempts to enter DASHING. Cancels a block if one is in progress if entered.
+func _try_start_dash() -> void:
+	if current_state == PlayerState.DASHING:
+		return
+	if stamina < dash_cost:
+		return
+	var direction: Vector2 = _get_dash_direction()
+	if direction == Vector2.ZERO:
+		return
+	if current_state == PlayerState.BLOCKING:
+		_try_end_block()
+	stamina = maxf(0.0, stamina - dash_cost)
+	stamina_changed.emit(stamina, max_stamina)
+	current_state = PlayerState.DASHING
+	_dash_velocity = direction * dash_speed
+	_dash_time_remaining = dash_duration
+
+## Returns a unit horizontal direction for the dash. Prefers movement input,
+## falls back to facing (mouse side), then to the last valid horizontal facing.
+func _get_dash_direction() -> Vector2:
+	var move_input: float = Input.get_axis("move_left", "move_right")
+	if move_input != 0.0:
+		return Vector2(signf(move_input), 0.0)
+	var facing: Vector2 = _get_facing_direction()
+	if facing.x > 0.1:
+		return Vector2.RIGHT
+	if facing.x < -0.1:
+		return Vector2.LEFT
+	if _last_valid_facing.x >= 0.0:
+		return Vector2.RIGHT
+	return Vector2.LEFT
+
+## Advances the dash each physics frame.
+func _update_dash(delta: float) -> void:
+	_dash_time_remaining -= delta
+	velocity.x = _dash_velocity.x
+	if _dash_time_remaining <= 0.0:
+		_end_dash()
+
+## Ends DASHING and returns to IDLE.
+func _end_dash() -> void:
+	current_state = PlayerState.IDLE
+	_dash_time_remaining = 0.0
+	_dash_velocity = Vector2.ZERO
+
+
+# Attack
+
+## Routes attack input.
+func _handle_attack_input(event: InputEvent) -> void:
+	if event.is_action_pressed("attack"):
+		_try_start_attack()
+
+## Attempts to spawn a melee attack. 
+## Can't while blocking, on cooldown, or low stamina.
+func _try_start_attack() -> void:
+	if current_state == PlayerState.BLOCKING:
+		return
+	if attack_cooldown_timer.time_left > 0.0:
+		return
+	if stamina < attack_cost:
+		return
+	stamina = maxf(0.0, stamina - attack_cost)
+	stamina_changed.emit(stamina, max_stamina)
+	_spawn_melee_attack()
+	attack_cooldown_timer.start()
+
+
+## Instances melee attack scene as sibling of player.
+## Tracks this node so it moves with the player and mouse until freed
+func _spawn_melee_attack() -> void:
+	var attack: MeleeAttack = melee_attack_scene.instantiate()
+	attack.follow_target = self
+	get_parent().add_child.call_deferred(attack)
+
+
+# Stamina
+
+## Drains stamina while blocking (no regen during block) regenerates otherwise. 
+## If stamina hits 0 while blocking, the block breaks
+func _update_stamina(delta: float) -> void:
+	if current_state == PlayerState.BLOCKING:
+		stamina = maxf(0.0, stamina - block_drain_per_second * delta)
+		stamina_changed.emit(stamina, max_stamina)
+		if stamina <= 0.0:
+			_try_end_block()
+	else:
+		stamina = minf(max_stamina, stamina + stamina_regen_per_second * delta)
+		stamina_changed.emit(stamina, max_stamina)
+
 # Health / orbs
 
 ## Spawns one orb per point of health actually lost.
 func _on_health_component_damaged(actual_amount: int, current_health: int, _maximum_health: int) -> void:
 	if current_health <= 0:
 		return
-	_spawn_health_orbs(actual_amount)
+	_spawn_health_orbs(actual_amount, _last_damage_direction)
 
-## Instances and places one orb per point of damage, scattered around the player.
-func _spawn_health_orbs(orb_count: int) -> void:
-	if health_orb_scene == null:
-		push_warning("Player.health_orb_scene is not set — no orbs will spawn.")
-		return
+## Instances and pops off an orb of slime (health) per health lost when damaged
+func _spawn_health_orbs(orb_count: int, attack_direction: Vector2) -> void:
 	for i in range(orb_count):
 		var orb: HealthOrb = health_orb_scene.instantiate()
 		orb.heal_amount = 1
-		var scatter: Vector2 = Vector2(randf_range(-24.0, 24.0), randf_range(-20.0, -6.0))
-		orb.position = position + scatter
+		orb.position = position + Vector2(0, -12)
+
+		var pop_direction: Vector2
+		if attack_direction != Vector2.ZERO:
+			var spread_radians: float = deg_to_rad(randf_range(-10.0, 10.0))
+			pop_direction = attack_direction.normalized().rotated(spread_radians)
+		else:
+			pop_direction = Vector2.from_angle(randf_range(-PI, PI))
+
+		var pop_velocity: Vector2 = pop_direction * 180.0
+		pop_velocity.y -= 320.0
+		pop_velocity += Vector2(randf_range(-40.0, 40.0), randf_range(-60.0, 0.0))
+		orb.initial_velocity = pop_velocity
+
 		get_parent().add_child.call_deferred(orb)
 
 ## play on death thing, LATER WE'LL HAVE A DEATH SCREEN OR SOMETHING

@@ -1,27 +1,39 @@
 [gd_scene format=3 uid="uid://yo3iipyrl8fa"]
 
 [ext_resource type="Script" uid="uid://bwhym46pwnaln" path="res://scenes/combat/health_orb.gd" id="1_wxhha"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_0x8it"]
 [ext_resource type="Script" uid="uid://diy43kwqp52um" path="res://components/hurtbox_component.gd" id="3_bj6tc"]
 [ext_resource type="Script" uid="uid://didkc40uqp1fl" path="res://components/health_component.gd" id="4_st4mq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qkqkh"]
 radius = 20.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5sytx"]
+radius = 30.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_k0uc6"]
 radius = 20.0
 
-[node name="Area2D" type="Area2D" unique_id=1206376271]
+[node name="HealthOrb" type="CharacterBody2D" unique_id=378214548]
+collision_layer = 0
 script = ExtResource("1_wxhha")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=336705405]
+visible = false
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_0x8it")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1069144813]
 shape = SubResource("CircleShape2D_qkqkh")
 
+[node name="PickupArea" type="Area2D" parent="." unique_id=1718820301]
+collision_layer = 256
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1573484546]
+shape = SubResource("CircleShape2D_5sytx")
+
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=1072568542]
+collision_layer = 128
+collision_mask = 32
 script = ExtResource("3_bj6tc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=2067438445]
@@ -29,5 +41,6 @@ shape = SubResource("CircleShape2D_k0uc6")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=516832605]
 script = ExtResource("4_st4mq")
+maximum_health = 1
 
 [node name="PickupDelayTimer" type="Timer" parent="." unique_id=833384434]

@@ -1,10 +1,31 @@
 [gd_scene format=3 uid="uid://c0khwndhdplse"]
 
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
+[ext_resource type="PackedScene" uid="uid://bt358ubmnghxo" path="res://scenes/actors/boss/boss.tscn" id="2_og7a8"]
+[ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_nangi"]
+[ext_resource type="PackedScene" uid="uid://dd2ticfhnuekr" path="res://scenes/actors/boss/attacks/boss_sword_swing.tscn" id="4_t3fia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(1200, 40)
+
+[sub_resource type="Resource" id="Resource_botaj"]
+script = ExtResource("3_knnkj")
+hit_beat = 5.0
+attack_scene = ExtResource("4_t3fia")
+metadata/_custom_type_script = "uid://dx81r21elo8im"
+
+[sub_resource type="Resource" id="Resource_5x0so"]
+script = ExtResource("3_knnkj")
+hit_beat = 8.0
+attack_scene = ExtResource("4_t3fia")
+metadata/_custom_type_script = "uid://dx81r21elo8im"
+
+[sub_resource type="Resource" id="Resource_s3imd"]
+script = ExtResource("3_knnkj")
+hit_beat = 14.0
+attack_scene = ExtResource("4_t3fia")
+metadata/_custom_type_script = "uid://dx81r21elo8im"
 
 [node name="TestArena" type="Node2D" unique_id=1117758012]
 
@@ -22,7 +43,20 @@ color = Color(0.47928804, 0.7012265, 0.9999928, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
-position = Vector2(-35, -168)
+position = Vector2(2, -109)
+
+[node name="Boss" parent="." unique_id=626359558 instance=ExtResource("2_og7a8")]
+position = Vector2(332, -82)
+
+[node name="Conductor" parent="Boss" index="4" unique_id=820336726]
+bpm = 165.0
+
+[node name="BossTimeline" parent="Boss" index="5" unique_id=1531394124 node_paths=PackedStringArray("player")]
+player = NodePath("../../Player")
+entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_botaj"), SubResource("Resource_5x0so"), SubResource("Resource_s3imd")])
 
 [node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_nangi")]
-position = Vector2(231, -419)
+position = Vector2(-327, -420)
+damage_amount = 1
+
+[editable path="Boss"]

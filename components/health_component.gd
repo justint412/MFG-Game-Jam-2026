@@ -25,9 +25,6 @@ func _ready() -> void:
 ## calling it on a dead actor is a no op, so died fires exactly once.
 ## current_health can never leave [0, maximum_health]
 func take_damage(amount: int) -> void:
-	if amount <= 0:
-		push_warning("HealthComponent.take_damage called with non-positive amount: %d" % amount)
-		return
 	if current_health <= 0:
 		return
 	var previous_health: int = current_health
@@ -42,9 +39,6 @@ func take_damage(amount: int) -> void:
 ## Adds health and emits healed. Dead actors can't be healed.
 ## current_health can never leave [0, maximum_health]
 func heal(amount: int) -> void:
-	if amount <= 0:
-		push_warning("HealthComponent.heal called with non-positive amount: %d" % amount)
-		return
 	if current_health <= 0:
 		return
 	var previous_health: int = current_health

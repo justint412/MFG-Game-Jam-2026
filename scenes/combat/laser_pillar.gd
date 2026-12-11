@@ -13,7 +13,7 @@ extends Node2D
 @export var active_duration: float = 0.3
 
 ## Damage per hit.
-@export var damage_amount: int = 2
+@export var damage_amount: int = 0
 
 
 @onready var hitbox: HitboxComponent = $HitboxComponent

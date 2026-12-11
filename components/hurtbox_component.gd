@@ -4,8 +4,13 @@ class_name HurtboxComponent
 extends Area2D
 
 
+@export var is_vulnerable: bool = true
+
 ## Entry point for all incoming damage. Called by HitboxComponent on overlap.
 func receive_hit(damage_data: DamageData) -> void:
+	if not is_vulnerable: 
+		return
+	
 	var owner_node: Node = get_parent()
 
 	# Ask the owner if it wants to intercept. Owners without this method
@@ -15,5 +20,4 @@ func receive_hit(damage_data: DamageData) -> void:
 			return
 
 	var health_component: HealthComponent = owner_node.get_node_or_null("HealthComponent")
-	if health_component != null:
-		health_component.take_damage(damage_data.amount)
+	health_component.take_damage(damage_data.amount)

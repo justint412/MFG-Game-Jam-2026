@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dd2ticfhnuekr"]
+
+[ext_resource type="Script" uid="uid://bvothb83yj65m" path="res://scenes/actors/boss/attacks/boss_sword_swing.gd" id="1_ded3q"]
+[ext_resource type="Script" uid="uid://pr42shxo03lp" path="res://components/hitbox_component.gd" id="2_wju0w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
+size = Vector2(120, 60)
+
+[node name="BossSwordSwing" type="Node2D" unique_id=2042183070]
+script = ExtResource("1_ded3q")
+windup_beats = 1.0
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=291529198]
+script = ExtResource("2_wju0w")
+metadata/_custom_type_script = "uid://pr42shxo03lp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1615513796]
+position = Vector2(60, 0)
+shape = SubResource("RectangleShape2D_5sytx")
