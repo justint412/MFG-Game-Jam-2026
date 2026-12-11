@@ -32,11 +32,16 @@ func _ready() -> void:
 	entries.sort_custom(func(a: BossTimelineEntry, b: BossTimelineEntry) -> bool:
 		return a.hit_beat < b.hit_beat
 	)
-
+	if loop_from_beat >= 0.0:
+		assert(loop_from_beat <= entries[entries.size() - 1].hit_beat,
+			"loop_from_beat is past the last entry's hit_beat")
 	for entry in entries:
-		var temp: BossAttack = entry.attack_scene.instantiate()
-		_spawn_beats.append(entry.hit_beat - temp.windup_beats)
-		temp.free()
+		var windup: float = entry.windup_override
+		if windup < 0.0:
+			var temp: BossAttack = entry.attack_scene.instantiate()
+			windup = temp.windup_beats
+			temp.free()
+		_spawn_beats.append(entry.hit_beat - windup)
 
 
 ## Fire any attacks whose spawn beat is passed over, and check if the looping
@@ -54,6 +59,21 @@ func _fire_entry(entry: BossTimelineEntry) -> void:
 	attack.conductor = conductor
 	attack.boss = boss
 	attack.player = player
+	if entry.windup_override >= 0.0:
+		attack.windup_beats = entry.windup_override
+	if entry.active_override >= 0.0:
+		attack.active_beats = entry.active_override
+	if entry.recovery_override >= 0.0:
+		attack.recovery_beats = entry.recovery_override
+	if entry.damage_override >= 0:
+		attack.set("damage_amount", entry.damage_override)
+	if entry.override_placement:
+		attack.set("spawn_position", entry.spawn_position_override)
+		attack.set("travel_direction", entry.direction_override)
+	if entry.beam_length_override >= 0.0:
+		attack.set("beam_length", entry.beam_length_override)
+	if entry.beam_width_override >= 0.0:
+		attack.set("beam_width", entry.beam_width_override)
 	add_child(attack)
 
 

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cqf2fh45veqds"]
+
+[ext_resource type="Script" uid="uid://brnlopdvuvj4n" path="res://scenes/actors/boss/attacks/boss_projectile_attack.gd" id="1_r1tdr"]
+[ext_resource type="PackedScene" uid="uid://bm4o75772333s" path="res://scenes/actors/boss/attacks/boss_projectile.tscn" id="2_3fse6"]
+
+[node name="BossProjectileAttack" type="Node2D" unique_id=968293361]
+script = ExtResource("1_r1tdr")
+projectile_count = 3
+spread_degrees = 30.0
+projectile_scene = ExtResource("2_3fse6")

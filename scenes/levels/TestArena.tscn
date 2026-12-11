@@ -5,27 +5,27 @@
 [ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_nangi"]
 [ext_resource type="PackedScene" uid="uid://dd2ticfhnuekr" path="res://scenes/actors/boss/attacks/boss_sword_swing.tscn" id="4_t3fia"]
+[ext_resource type="PackedScene" uid="uid://cqf2fh45veqds" path="res://scenes/actors/boss/attacks/boss_projectile_attack.tscn" id="5_t3fia"]
+[ext_resource type="PackedScene" uid="uid://b3kg0cdtrry8s" path="res://scenes/actors/boss/attacks/boss_laser.tscn" id="6_1mn0d"]
 [ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(1200, 40)
 
-[sub_resource type="Resource" id="Resource_botaj"]
+[sub_resource type="Resource" id="Resource_ncr7r"]
 script = ExtResource("3_knnkj")
 hit_beat = 5.0
 attack_scene = ExtResource("4_t3fia")
 metadata/_custom_type_script = "uid://dx81r21elo8im"
 
-[sub_resource type="Resource" id="Resource_5x0so"]
+[sub_resource type="Resource" id="Resource_cxx0l"]
 script = ExtResource("3_knnkj")
-hit_beat = 8.0
-attack_scene = ExtResource("4_t3fia")
+attack_scene = ExtResource("5_t3fia")
 metadata/_custom_type_script = "uid://dx81r21elo8im"
 
-[sub_resource type="Resource" id="Resource_s3imd"]
+[sub_resource type="Resource" id="Resource_1mn0d"]
 script = ExtResource("3_knnkj")
-hit_beat = 14.0
-attack_scene = ExtResource("4_t3fia")
+attack_scene = ExtResource("6_1mn0d")
 metadata/_custom_type_script = "uid://dx81r21elo8im"
 
 [node name="TestArena" type="Node2D" unique_id=1117758012]
@@ -54,12 +54,14 @@ bpm = 165.0
 
 [node name="BossTimeline" parent="Boss" index="5" unique_id=1531394124 node_paths=PackedStringArray("player")]
 player = NodePath("../../Player")
-entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_botaj"), SubResource("Resource_5x0so"), SubResource("Resource_s3imd")])
+entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_ncr7r"), SubResource("Resource_cxx0l"), SubResource("Resource_1mn0d")])
 
 [node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_nangi")]
 position = Vector2(-327, -420)
 damage_amount = 1
 
-[node name="PlayerHud" parent="." unique_id=55318552 instance=ExtResource("6_knnkj")]
+[node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
+player = NodePath("../Player")
+boss = NodePath("../Boss")
 
 [editable path="Boss"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bm4o75772333s"]
+
+[ext_resource type="Script" uid="uid://s5ont22jd7cu" path="res://scenes/actors/boss/attacks/boss_projectile.gd" id="1_shoar"]
+[ext_resource type="Script" uid="uid://pr42shxo03lp" path="res://components/hitbox_component.gd" id="2_kbrda"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5sytx"]
+radius = 15.0
+
+[node name="BossProjectile" type="Area2D" unique_id=41325009]
+script = ExtResource("1_shoar")
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=115532072]
+collision_layer = 32
+collision_mask = 136
+script = ExtResource("2_kbrda")
+metadata/_custom_type_script = "uid://pr42shxo03lp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=99277782]
+shape = SubResource("CircleShape2D_5sytx")
+
+[node name="ColorRect" type="ColorRect" parent="HitboxComponent" unique_id=1586288786]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 18.0
+offset_bottom = 18.0

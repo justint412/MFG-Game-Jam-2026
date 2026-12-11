@@ -11,6 +11,8 @@ script = ExtResource("1_ded3q")
 windup_beats = 1.0
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=291529198]
+collision_layer = 32
+collision_mask = 136
 script = ExtResource("2_wju0w")
 metadata/_custom_type_script = "uid://pr42shxo03lp"
 
