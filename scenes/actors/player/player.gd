@@ -56,6 +56,8 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 ## Emitted every frame stamina changes. Hook a stamina bar up to this.
 signal stamina_changed(current_stamina: float, maximum_stamina: float)
 signal player_died
+signal attack_started(direction: Vector2)
+
 
 
 @onready var health_component: HealthComponent = $HealthComponent
@@ -322,6 +324,7 @@ func _try_start_attack() -> void:
 	stamina = maxf(0.0, stamina - attack_cost)
 	stamina_changed.emit(stamina, max_stamina)
 	_spawn_melee_attack()
+	attack_started.emit(_get_facing_direction())
 	attack_cooldown_timer.start()
 
 

@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cvjte4jyivy2m" path="res://scenes/combat/melee_attack.gd" id="1_go3mv"]
 [ext_resource type="Script" uid="uid://pr42shxo03lp" path="res://components/hitbox_component.gd" id="2_ii7jd"]
+[ext_resource type="Texture2D" uid="uid://6880xb3v8rkv" path="res://VFX/trace_01_a.png" id="3_ii7jd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(60, 40)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_x7vrs"]
+blend_mode = 1
 
 [node name="MeleeAttack" type="Node2D" unique_id=965121431]
 script = ExtResource("1_go3mv")
@@ -19,3 +23,10 @@ position = Vector2(40, 0)
 shape = SubResource("RectangleShape2D_5sytx")
 
 [node name="PhaseTimer" type="Timer" parent="." unique_id=1527783637]
+
+[node name="Slash" type="Sprite2D" parent="." unique_id=1145992002]
+modulate = Color(0.1764706, 0.9254902, 0.7529412, 1)
+material = SubResource("CanvasItemMaterial_x7vrs")
+position = Vector2(40, 0)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_ii7jd")

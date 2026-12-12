@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://db3coxutdnfx5" path="res://scenes/combat/melee_attack.tscn" id="3_qdyt2"]
 [ext_resource type="Script" uid="uid://diy43kwqp52um" path="res://components/hurtbox_component.gd" id="3_yg5k4"]
 [ext_resource type="Texture2D" uid="uid://brs01u5fktrd1" path="res://scenes/actors/player/GLUON.png" id="4_qdyt2"]
+[ext_resource type="Script" uid="uid://diedvam4pjps7" path="res://scripts/weapon.gd" id="5_g2g7f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(20, 40)
@@ -22,6 +23,13 @@ melee_attack_scene = ExtResource("3_qdyt2")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_qdyt2")
 region_rect = Rect2(29, 29, 16, 6)
+
+[node name="Weapon" type="Node2D" parent="." unique_id=597105036]
+script = ExtResource("5_g2g7f")
+
+[node name="Blade" type="Polygon2D" parent="Weapon" unique_id=205500185]
+color = Color(0.11372549, 1, 1, 1)
+polygon = PackedVector2Array(0, -10, 210, -10, 250, 0, 210, 10, 0, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1685867806]
 shape = SubResource("RectangleShape2D_5sytx")
