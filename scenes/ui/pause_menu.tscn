@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://y5d8hxg8vk7b"]
 
 [ext_resource type="Script" uid="uid://cvbvp4j4h65j1" path="res://scenes/ui/pause_menu.gd" id="1_6tw0m"]
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="1_f6eus"]
 [ext_resource type="PackedScene" uid="uid://crb7lkmq7wr6" path="res://scenes/ui/settings.tscn" id="2_0lmf7"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
@@ -18,6 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
+theme = ExtResource("1_f6eus")
 script = ExtResource("1_6tw0m")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=2076091982]
@@ -42,6 +44,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Settings" type="Button" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=1928792]
+custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ya5kr")

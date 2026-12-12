@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://cqf2fh45veqds" path="res://scenes/actors/boss/attacks/boss_projectile_attack.tscn" id="5_t3fia"]
 [ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
 [ext_resource type="PackedScene" uid="uid://b3kg0cdtrry8s" path="res://scenes/actors/boss/attacks/boss_laser.tscn" id="6_t3fia"]
+[ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="7_wk3x3"]
+[ext_resource type="PackedScene" uid="uid://c30hctbunqic1" path="res://scenes/ui/death_screen.tscn" id="9_lssvd"]
+[ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="9_wk3x3"]
+[ext_resource type="PackedScene" uid="uid://d26nnyxetv3rb" path="res://scenes/ui/victory_screen.tscn" id="10_wk3x3"]
 
 [sub_resource type="Resource" id="Resource_nangi"]
 script = ExtResource("3_knnkj")
@@ -222,9 +226,27 @@ loop_end_beat = 96.0
 player = NodePath("../../Player")
 entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_nangi"), SubResource("Resource_t3fia"), SubResource("Resource_knnkj"), SubResource("Resource_1mn0d"), SubResource("Resource_517dy"), SubResource("Resource_lssvd"), SubResource("Resource_wk3x3"), SubResource("Resource_iwryf"), SubResource("Resource_ke48o"), SubResource("Resource_yq7to"), SubResource("Resource_7s8kw"), SubResource("Resource_yrajs"), SubResource("Resource_5j5rb"), SubResource("Resource_u1rt8"), SubResource("Resource_i5eyq"), SubResource("Resource_tytc2"), SubResource("Resource_htjlv"), SubResource("Resource_0yw63"), SubResource("Resource_cuc18"), SubResource("Resource_0lyxs"), SubResource("Resource_muqdg"), SubResource("Resource_it07b"), SubResource("Resource_4h2q3"), SubResource("Resource_860on"), SubResource("Resource_yc5s0"), SubResource("Resource_87tfg"), SubResource("Resource_o256o"), SubResource("Resource_fla2e"), SubResource("Resource_uilfr"), SubResource("Resource_ed1t6"), SubResource("Resource_yh5d2"), SubResource("Resource_2axbf"), SubResource("Resource_fvan3"), SubResource("Resource_2jc8i"), SubResource("Resource_q7c1l")])
 
+[node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("7_wk3x3")]
+position = Vector2(-327, -420)
+damage_amount = 1
+
 [node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
 player = NodePath("../Player")
 boss = NodePath("../Boss")
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=148862462]
+
+[node name="Death Screen" parent="Screens" unique_id=1583612191 node_paths=PackedStringArray("player", "pause_menu") instance=ExtResource("9_lssvd")]
+player = NodePath("../../Player")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Victory Screen" parent="Screens" unique_id=1430144336 node_paths=PackedStringArray("boss", "pause_menu") instance=ExtResource("10_wk3x3")]
+boss = NodePath("../../Boss")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Pause" type="CanvasLayer" parent="." unique_id=2064957736]
+
+[node name="pause_menu" parent="Pause" unique_id=92300820 instance=ExtResource("9_wk3x3")]
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=525282373]
 
