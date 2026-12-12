@@ -6,8 +6,8 @@ extends BossAttack
 @export var damage_amount: int = 2
 @export var spawn_position: Vector2 = Vector2.ZERO
 @export var travel_direction: Vector2 = Vector2.RIGHT
-@export var beam_length: float = 1200.0
-@export var beam_width: float = 60.0
+@export var beam_length: float = 2000.0
+@export var beam_width: float = 300.0
 
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
 @onready var telegraph_visual: ColorRect = $TelegraphVisual
