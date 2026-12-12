@@ -204,6 +204,8 @@ size = Vector2(320, 16)
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
 position = Vector2(472, 848)
 scale = Vector2(0.3, 0.3)
+jump_distance_to_apex = 225.0
+min_jump_height = 110.0
 
 [node name="Boss" parent="." unique_id=626359558 instance=ExtResource("2_og7a8")]
 position = Vector2(959, 272)

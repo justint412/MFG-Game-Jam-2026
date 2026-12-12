@@ -30,11 +30,10 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 
 @export_group("jump")
 @export var jump_height: float = 260.0
-@export var jump_time_to_apex: float = 0.4
+@export var jump_distance_to_apex: float = 180.0
 @export var max_air_jumps: int = 1
 @export var min_jump_height: float = 60.0
-# The float for gravity falling
-@export var fall_gravity_multiplier: float = 1.6
+@export var jump_distance_to_land: float = 140.0
 ## Near the top of a jump, gravity is reduced for a brief hang.
 @export var apex_hang_threshold: float = 80.0
 @export var apex_gravity_multiplier: float = 0.5
@@ -73,6 +72,7 @@ var _last_valid_facing: Vector2 = Vector2.RIGHT
 var _dash_velocity: Vector2 = Vector2.ZERO
 var _dash_time_remaining: float = 0.0
 var _gravity: float = 0.0
+var _fall_gravity: float = 0.0
 var _jump_velocity: float = 0.0
 var _air_jumps_remaining: int = 0
 var _coyote_timer: float = 0.0
@@ -105,7 +105,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## per tick movement stuff. Dashing skips jump and horizontal movement
 ## so the dash velocity is preserved for its full duration.
 func _physics_process(delta: float) -> void:
-	_apply_gravity(delta)
+	_apply_gravity(delta * 0.5)
 	_update_stamina(delta)
 	if current_state == PlayerState.DASHING:
 		_update_dash(delta)
@@ -113,22 +113,25 @@ func _physics_process(delta: float) -> void:
 		_handle_jump(delta)
 		_handle_horizontal_movement(delta)
 	move_and_slide()
+	_apply_gravity(delta * 0.5)
 
 # Movement
-
 func _recalculate_jump_physics() -> void:
-	_gravity = 2.0 * jump_height / (jump_time_to_apex * jump_time_to_apex)
-	_jump_velocity = -2.0 * jump_height / jump_time_to_apex
+	var time_to_apex: float = jump_distance_to_apex / SPEED
+	var time_to_land: float = jump_distance_to_land / SPEED
+	_gravity = 2.0 * jump_height / (time_to_apex * time_to_apex)
+	_fall_gravity = 2.0 * jump_height / (time_to_land * time_to_land)
+	_jump_velocity = -2.0 * jump_height / time_to_apex
 	_cut_gravity = (_jump_velocity * _jump_velocity) / (2.0 * maxf(min_jump_height, 1.0))
 	_cut_gravity = maxf(_cut_gravity, _gravity)
 
 ## Adds downward velocity only while airborne.
-func _apply_gravity(delta: float) -> void:
+func _apply_gravity(delta) -> void:
 	if is_on_floor():
 		return
 	var gravity: float = _gravity
 	if velocity.y > 0.0:
-		gravity *= fall_gravity_multiplier
+		gravity = _fall_gravity
 	elif _is_jump_cut:
 		gravity = _cut_gravity
 	if not _is_jump_cut and absf(velocity.y) < apex_hang_threshold and Input.is_action_pressed("jump"):
