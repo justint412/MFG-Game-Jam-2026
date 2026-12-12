@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://db723dgxij52s"]
+
+[ext_resource type="Texture2D" uid="uid://br5hsyifbuxu" path="res://assets/sprites/environment/sunset/sky.png" id="1_oj1au"]
+[ext_resource type="Texture2D" uid="uid://bj4lws0kwcmp1" path="res://assets/sprites/environment/sunset/sun.png" id="2_2j4ub"]
+[ext_resource type="Texture2D" uid="uid://bvx31imdgv8ki" path="res://assets/sprites/environment/sunset/far-buildings.png" id="3_lpd4s"]
+[ext_resource type="Texture2D" uid="uid://c7ndgn7rql3l0" path="res://assets/sprites/environment/sunset/near-buildings.png" id="4_ulal6"]
+
+[node name="SunsetBackground" type="CanvasLayer" unique_id=30186017]
+layer = -1
+
+[node name="sky" type="Parallax2D" parent="." unique_id=1912602416]
+repeat_size = Vector2(240, 0)
+autoscroll = Vector2(-4, 0)
+repeat_times = 13
+
+[node name="Sprite2D" type="Sprite2D" parent="sky" unique_id=73437191]
+scale = Vector2(3, 3)
+texture = ExtResource("1_oj1au")
+centered = false
+
+[node name="sun" type="Parallax2D" parent="." unique_id=801234304]
+
+[node name="Sprite2D" type="Sprite2D" parent="sun" unique_id=1730305960]
+position = Vector2(505, 120)
+scale = Vector2(3, 3)
+texture = ExtResource("2_2j4ub")
+centered = false
+
+[node name="far buildings" type="Parallax2D" parent="." unique_id=1432288254]
+repeat_size = Vector2(432, 0)
+autoscroll = Vector2(-8, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="far buildings" unique_id=622706682]
+scale = Vector2(3, 3)
+texture = ExtResource("3_lpd4s")
+centered = false
+
+[node name="close buildings" type="Parallax2D" parent="." unique_id=1388769508]
+repeat_size = Vector2(1200, 0)
+autoscroll = Vector2(-16, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="close buildings" unique_id=1743952538]
+scale = Vector2(3, 3)
+texture = ExtResource("4_ulal6")
+centered = false
