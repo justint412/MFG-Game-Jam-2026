@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://cqf2fh45veqds" path="res://scenes/actors/boss/attacks/boss_projectile_attack.tscn" id="5_t3fia"]
 [ext_resource type="PackedScene" uid="uid://b3kg0cdtrry8s" path="res://scenes/actors/boss/attacks/boss_laser.tscn" id="6_1mn0d"]
 [ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
+[ext_resource type="PackedScene" uid="uid://c30hctbunqic1" path="res://scenes/ui/death_screen.tscn" id="9_lssvd"]
+[ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="9_wk3x3"]
+[ext_resource type="PackedScene" uid="uid://d26nnyxetv3rb" path="res://scenes/ui/victory_screen.tscn" id="10_wk3x3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
 size = Vector2(1200, 40)
@@ -59,10 +62,24 @@ entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_ncr7r"), SubResou
 
 [node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_nangi")]
 position = Vector2(-327, -420)
-damage_amount = 1
+damage_amount = 10
 
 [node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
 player = NodePath("../Player")
 boss = NodePath("../Boss")
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=148862462]
+
+[node name="Death Screen" parent="Screens" unique_id=1583612191 node_paths=PackedStringArray("player", "pause_menu") instance=ExtResource("9_lssvd")]
+player = NodePath("../../Player")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Victory Screen" parent="Screens" unique_id=1430144336 node_paths=PackedStringArray("boss", "pause_menu") instance=ExtResource("10_wk3x3")]
+boss = NodePath("../../Boss")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Pause" type="CanvasLayer" parent="." unique_id=2064957736]
+
+[node name="pause_menu" parent="Pause" unique_id=92300820 instance=ExtResource("9_wk3x3")]
 
 [editable path="Boss"]

@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://d26nnyxetv3rb"]
+
+[ext_resource type="Script" uid="uid://bwrp0ev7u3c8j" path="res://scenes/ui/victory_screen.gd" id="1_lcvyk"]
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="2_mtfol"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ptynm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ncfhn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ob3hf"]
+
+[node name="Victory Screen" type="Control" unique_id=1583612191]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lcvyk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=360279981]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -530.5
+offset_top = -310.0
+offset_right = 530.5
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_mtfol")
+theme_override_constants/separation = 450
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=253096165]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=769184777]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="Restart" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1460158245]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ptynm")
+text = "Restart"
+
+[node name="Quit" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=873282199]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ncfhn")
+text = "Quit"
+
+[node name="Credits" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=55298245]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ob3hf")
+text = "Credits"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Credits" to="." method="_on_credits_pressed"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crb7lkmq7wr6"]
 
 [ext_resource type="Script" uid="uid://dnng7khstjmx5" path="res://scenes/ui/settings.gd" id="1_8wfqe"]
+[ext_resource type="Theme" uid="uid://bxotua3m12cj1" path="res://scenes/ui/themes/vn_theme.tres" id="1_h175o"]
 [ext_resource type="Script" uid="uid://c556hvbwlwhyo" path="res://scenes/ui/volume_slider.gd" id="2_7pacj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya5kr"]
@@ -13,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.9979424, 1)
+theme = ExtResource("1_h175o")
 script = ExtResource("1_8wfqe")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1144914152]
