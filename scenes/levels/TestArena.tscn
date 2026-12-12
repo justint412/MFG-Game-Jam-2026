@@ -185,11 +185,162 @@ attack_scene = ExtResource("5_t3fia")
 
 [sub_resource type="Resource" id="Resource_q7c1l"]
 script = ExtResource("3_knnkj")
-telegraph_beat = 33.0
-hit_beat = 36.0
+telegraph_beat = 32.0
+hit_beat = 33.5
 attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
 override_placement = true
-direction_override = Vector2(900, 900)
+direction_override = Vector2(1, 1)
+
+[sub_resource type="Resource" id="Resource_e6618"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 36.0
+hit_beat = 37.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(1920, 0)
+direction_override = Vector2(-1, 1)
+
+[sub_resource type="Resource" id="Resource_xwcm5"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 40.0
+hit_beat = 41.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_xqi5r"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 44.0
+hit_beat = 45.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_idmk7"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 48.0
+hit_beat = 49.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_q3037"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 52.0
+hit_beat = 53.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_r02nk"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 56.0
+hit_beat = 57.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_pvl33"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 60.0
+hit_beat = 61.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_3shpk"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 64.0
+hit_beat = 65.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_b33lb"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 68.0
+hit_beat = 69.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_h1dwd"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 72.0
+hit_beat = 73.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_de1pt"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 76.0
+hit_beat = 77.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_tiyun"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 80.0
+hit_beat = 81.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_pek17"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 84.0
+hit_beat = 85.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_5r0l6"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 88.0
+hit_beat = 89.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_v5bob"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 92.0
+hit_beat = 93.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkqkh"]
 size = Vector2(1920, 40)
@@ -231,7 +382,7 @@ loop_end_beat = 96.0
 
 [node name="BossTimeline" parent="Boss" index="5" unique_id=1531394124 node_paths=PackedStringArray("player")]
 player = NodePath("../../Player")
-entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_nangi"), SubResource("Resource_t3fia"), SubResource("Resource_knnkj"), SubResource("Resource_1mn0d"), SubResource("Resource_517dy"), SubResource("Resource_lssvd"), SubResource("Resource_wk3x3"), SubResource("Resource_iwryf"), SubResource("Resource_ke48o"), SubResource("Resource_yq7to"), SubResource("Resource_7s8kw"), SubResource("Resource_yrajs"), SubResource("Resource_5j5rb"), SubResource("Resource_u1rt8"), SubResource("Resource_i5eyq"), SubResource("Resource_tytc2"), SubResource("Resource_htjlv"), SubResource("Resource_0yw63"), SubResource("Resource_cuc18"), SubResource("Resource_0lyxs"), SubResource("Resource_muqdg"), SubResource("Resource_it07b"), SubResource("Resource_4h2q3"), SubResource("Resource_860on"), SubResource("Resource_yc5s0"), SubResource("Resource_87tfg"), SubResource("Resource_o256o"), SubResource("Resource_fla2e"), SubResource("Resource_uilfr"), SubResource("Resource_ed1t6"), SubResource("Resource_yh5d2"), SubResource("Resource_2axbf"), SubResource("Resource_fvan3"), SubResource("Resource_2jc8i"), SubResource("Resource_q7c1l")])
+entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_nangi"), SubResource("Resource_t3fia"), SubResource("Resource_knnkj"), SubResource("Resource_1mn0d"), SubResource("Resource_517dy"), SubResource("Resource_lssvd"), SubResource("Resource_wk3x3"), SubResource("Resource_iwryf"), SubResource("Resource_ke48o"), SubResource("Resource_yq7to"), SubResource("Resource_7s8kw"), SubResource("Resource_yrajs"), SubResource("Resource_5j5rb"), SubResource("Resource_u1rt8"), SubResource("Resource_i5eyq"), SubResource("Resource_tytc2"), SubResource("Resource_htjlv"), SubResource("Resource_0yw63"), SubResource("Resource_cuc18"), SubResource("Resource_0lyxs"), SubResource("Resource_muqdg"), SubResource("Resource_it07b"), SubResource("Resource_4h2q3"), SubResource("Resource_860on"), SubResource("Resource_yc5s0"), SubResource("Resource_87tfg"), SubResource("Resource_o256o"), SubResource("Resource_fla2e"), SubResource("Resource_uilfr"), SubResource("Resource_ed1t6"), SubResource("Resource_yh5d2"), SubResource("Resource_2axbf"), SubResource("Resource_fvan3"), SubResource("Resource_2jc8i"), SubResource("Resource_q7c1l"), SubResource("Resource_e6618"), SubResource("Resource_xwcm5"), SubResource("Resource_xqi5r"), SubResource("Resource_idmk7"), SubResource("Resource_q3037"), SubResource("Resource_r02nk"), SubResource("Resource_pvl33"), SubResource("Resource_3shpk"), SubResource("Resource_b33lb"), SubResource("Resource_h1dwd"), SubResource("Resource_de1pt"), SubResource("Resource_tiyun"), SubResource("Resource_pek17"), SubResource("Resource_5r0l6"), SubResource("Resource_v5bob")])
 
 [node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
 player = NodePath("../Player")
