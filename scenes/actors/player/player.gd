@@ -32,8 +32,27 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 @export var jump_height: float = 260.0
 @export var jump_time_to_apex: float = 0.4
 @export var max_air_jumps: int = 1
-@export_range(0.0, 1.0) var jump_cut_multiplier: float = 0.45
+@export var min_jump_height: float = 60.0
+# The float for gravity falling
+@export var fall_gravity_multiplier: float = 1.6
+## Near the top of a jump, gravity is reduced for a brief hang.
+@export var apex_hang_threshold: float = 80.0
+@export var apex_gravity_multiplier: float = 0.5
+# Cap the fall speed, we are not hollow knight pause menu speed run tech
+@export var max_fall_speed: float = 1200.0
+# geometry dash reference
+@export var coyote_time: float = 0.1
+# Remembers the jump press made just before landing.
+@export var jump_buffer_time: float = 0.12
 @export_group("")
+
+@export_group("movement")
+@export var ground_acceleration: float = 3500.0
+@export var ground_friction: float = 4000.0
+@export var air_acceleration: float = 2400.0
+@export var air_friction: float = 1200.0
+@export_group("")
+
 
 ## Emitted every frame stamina changes. Hook a stamina bar up to this.
 signal stamina_changed(current_stamina: float, maximum_stamina: float)
@@ -56,6 +75,11 @@ var _dash_time_remaining: float = 0.0
 var _gravity: float = 0.0
 var _jump_velocity: float = 0.0
 var _air_jumps_remaining: int = 0
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _cut_gravity: float = 0.0
+var _is_jump_cut: bool = false
+
 
 ## Wires component signals and configures default player vals
 func _ready() -> void:
@@ -86,8 +110,8 @@ func _physics_process(delta: float) -> void:
 	if current_state == PlayerState.DASHING:
 		_update_dash(delta)
 	else:
-		_handle_jump()
-		_handle_horizontal_movement()
+		_handle_jump(delta)
+		_handle_horizontal_movement(delta)
 	move_and_slide()
 
 # Movement
@@ -95,32 +119,64 @@ func _physics_process(delta: float) -> void:
 func _recalculate_jump_physics() -> void:
 	_gravity = 2.0 * jump_height / (jump_time_to_apex * jump_time_to_apex)
 	_jump_velocity = -2.0 * jump_height / jump_time_to_apex
+	_cut_gravity = (_jump_velocity * _jump_velocity) / (2.0 * maxf(min_jump_height, 1.0))
+	_cut_gravity = maxf(_cut_gravity, _gravity)
 
 ## Adds downward velocity only while airborne.
 func _apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y += _gravity * delta
-
-## Sets upward velocity on a fresh jump press.
-func _handle_jump() -> void:
 	if is_on_floor():
+		return
+	var gravity: float = _gravity
+	if velocity.y > 0.0:
+		gravity *= fall_gravity_multiplier
+	elif _is_jump_cut:
+		gravity = _cut_gravity
+	if not _is_jump_cut and absf(velocity.y) < apex_hang_threshold and Input.is_action_pressed("jump"):
+		gravity *= apex_gravity_multiplier
+	velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
+		
+## Sets upward velocity on a fresh jump press.
+func _handle_jump(delta: float) -> void:
+	if is_on_floor():
+		_coyote_timer = coyote_time
 		_air_jumps_remaining = max_air_jumps
+		_is_jump_cut = false
+	else:
+		_coyote_timer -= delta
+
 	if Input.is_action_just_pressed("jump"):
-		if is_on_floor():
-			velocity.y = _jump_velocity
-		elif _air_jumps_remaining > 0:
+		_jump_buffer_timer = jump_buffer_time
+	else:
+		_jump_buffer_timer -= delta
+
+	if _jump_buffer_timer > 0.0:
+		if _coyote_timer > 0.0:
+			_do_jump()
+		elif Input.is_action_just_pressed("jump") and _air_jumps_remaining > 0:
 			_air_jumps_remaining -= 1
-			velocity.y = _jump_velocity
-		if Input.is_action_just_released("jump") and velocity.y < 0.0:
-			velocity.y *= jump_cut_multiplier
+			_do_jump()
+
+	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+		_is_jump_cut = true
+
+func _do_jump() -> void:
+	velocity.y = _jump_velocity
+	_jump_buffer_timer = 0.0
+	_coyote_timer = 0.0
+	_is_jump_cut = not Input.is_action_pressed("jump")
 
 ## Sets horizontal velocity, slowed while crouching.
-func _handle_horizontal_movement() -> void:
+func _handle_horizontal_movement(delta: float) -> void:
 	var direction: float = Input.get_axis("move_left", "move_right")
-	var current_speed: float = SPEED
+	var target_speed: float = direction * SPEED
 	if Input.is_action_pressed("crouch") and is_on_floor():
-		current_speed *= CROUCH_SPEED_MULTIPLIER
-	velocity.x = direction * current_speed
+		target_speed *= CROUCH_SPEED_MULTIPLIER
+	var rate: float
+	if is_on_floor():
+		rate = ground_acceleration if direction != 0.0 else ground_friction
+	else:
+		rate = air_acceleration if direction != 0.0 else air_friction
+	velocity.x = move_toward(velocity.x, target_speed, rate * delta)
 
 # Block / parry
 
