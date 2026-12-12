@@ -61,6 +61,8 @@ one_way_collision = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=10626307]
 position = Vector2(0, -1)
+collision_layer = 7
+collision_mask = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2136385478]
 shape = SubResource("SegmentShape2D_b3muo")

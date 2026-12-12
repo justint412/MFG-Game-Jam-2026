@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d0ihr5okv1bgm"]
+
+[ext_resource type="Texture2D" uid="uid://q3cwtyint8jb" path="res://VFX/trace_07_a.png" id="1_yw46y"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b3muo"]
+particle_flag_disable_z = true
+angle_min = 125.90001
+angle_max = 168.90001
+gravity = Vector3(0, 98, 0)
+color = Color(0.85, 0.9575, 1, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1528522578]
+skew = 1.1362094
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1573449840]
+amount = 1
+texture = ExtResource("1_yw46y")
+lifetime = 0.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_b3muo")

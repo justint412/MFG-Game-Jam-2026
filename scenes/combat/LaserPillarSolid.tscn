@@ -17,6 +17,8 @@ color = Color(1, 0, 0, 0.7019608)
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=951829559]
 disable_mode = 2
+collision_layer = 32
+collision_mask = 136
 script = ExtResource("2_8qlb5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1022282676]

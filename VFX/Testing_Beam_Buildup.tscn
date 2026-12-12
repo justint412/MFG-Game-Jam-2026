@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dw6qjcbnnbct3"]
+
+[ext_resource type="Texture2D" uid="uid://dj0alsonvce83" path="res://VFX/spotlight_01_a.png" id="1_iefbb"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b3muo"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+use_rotation_3d = true
+gravity = Vector3(0, 98, 0)
+color = Color(0.612, 0.8376, 0.9, 1)
+hue_variation_min = -0.030000022
+hue_variation_max = 0.019999977
+
+[node name="Node2D" type="Node2D" unique_id=883796893]
+rotation = 1.7453293
+skew = 1.2199851
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1953530785]
+amount = 6
+texture = ExtResource("1_iefbb")
+lifetime = 0.25
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_b3muo")

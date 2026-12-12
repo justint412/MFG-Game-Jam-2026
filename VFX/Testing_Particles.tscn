@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://beg041sd1fajf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ge13n"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ge13n"]
+lifetime_randomness = 0.05
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 2.51
+angle_min = -263.19998
+angle_max = 193.6
+velocity_pivot = Vector3(2, 1, 12)
+direction = Vector3(1, 12, 2)
+spread = 78.353
+initial_velocity_max = 15.96
+gravity = Vector3(0, 98, 0)
+damping_max = 15.591001
+color = Color(1, 0.7529412, 0.18039216, 1)
+hue_variation_min = -0.11000002
+hue_variation_max = 0.09999997
+anim_speed_max = 2.58
+collision_mode = 1
+collision_friction = 0.17
+collision_bounce = 0.28
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_b3muo"]
+polygon = PackedVector2Array(15, 16, -17, 16, -17, 21, 15, 21)
+
+[node name="Node2D" type="Node2D" unique_id=897987986]
+material = SubResource("CanvasItemMaterial_ge13n")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1570905284]
+amount = 12
+lifetime = 0.8
+explosiveness = 0.31
+randomness = 0.56
+collision_base_size = 2.15
+process_material = SubResource("ParticleProcessMaterial_ge13n")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=278113746]
+occluder = SubResource("OccluderPolygon2D_b3muo")

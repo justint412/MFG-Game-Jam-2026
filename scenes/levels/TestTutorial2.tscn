@@ -29,6 +29,7 @@ size = Vector2(39.5, 40)
 
 [node name="Player" parent="." unique_id=1901235005 groups=["Player"] instance=ExtResource("1_0ekl4")]
 position = Vector2(-1, -575)
+scale = Vector2(0.3, 0.3)
 
 [node name="Terrain" type="StaticBody2D" parent="." unique_id=236099813]
 
@@ -131,3 +132,15 @@ scale = Vector2(1, 0.5)
 [node name="LaserPillarSolid3" parent="." unique_id=348413565 instance=ExtResource("2_6reaj")]
 position = Vector2(1608, -300)
 scale = Vector2(1, 0.5)
+
+[node name="LaserPillarSolid4" parent="." unique_id=1129622466 instance=ExtResource("2_6reaj")]
+position = Vector2(3752, -368)
+
+[node name="LaserPillarSolid5" parent="." unique_id=1638318947 instance=ExtResource("2_6reaj")]
+position = Vector2(3810, -367)
+
+[node name="LaserPillarSolid6" parent="." unique_id=215920281 instance=ExtResource("2_6reaj")]
+position = Vector2(3868, -368)
+
+[node name="LaserPillarSolid7" parent="." unique_id=2019905063 instance=ExtResource("2_6reaj")]
+position = Vector2(3926, -369)

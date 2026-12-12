@@ -35,7 +35,8 @@ size = Vector2(23, 502.5)
 [node name="TestTutorial" type="Node2D" unique_id=1047281155]
 
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("1_r5atf")]
-position = Vector2(-521, -88)
+position = Vector2(-555, -98)
+scale = Vector2(0.3, 0.3)
 
 [node name="ToDo -1" type="TextEdit" parent="." unique_id=938880055]
 offset_left = 655.0

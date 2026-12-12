@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bc6vry3ierp6e"]
+
+[ext_resource type="Texture2D" uid="uid://co7fxgqd7la4s" path="res://VFX/spark_05_a.png" id="1_dlu1f"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b3muo"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 150, 1)
+orbit_velocity_min = 0.050000098
+orbit_velocity_max = 0.050000098
+gravity = Vector3(0, 0, 0)
+scale_min = 0.75
+scale_max = 0.75
+color = Color(0.86, 0.53836, 0.48160002, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1880471538]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1550368777]
+amount = 2
+texture = ExtResource("1_dlu1f")
+lifetime = 0.95
+speed_scale = 0.85
+process_material = SubResource("ParticleProcessMaterial_b3muo")
