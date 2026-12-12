@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://diy43kwqp52um" path="res://components/hurtbox_component.gd" id="3_botaj"]
 [ext_resource type="Script" uid="uid://c01xxfdh4203b" path="res://components/hit_flash_component.gd" id="4_5x0so"]
 [ext_resource type="Script" uid="uid://bnex2s600ucau" path="res://scenes/levels/conductor.gd" id="5_via5n"]
+[ext_resource type="AudioStream" uid="uid://ir26qvdcwfdm" path="res://assets/audio/music/phase1.ogg" id="6_5x0so"]
 [ext_resource type="Script" uid="uid://dp4bnxxa6ww4" path="res://scenes/actors/boss/boss_timeline.gd" id="6_botaj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
@@ -39,8 +40,12 @@ script = ExtResource("4_5x0so")
 target = NodePath("../ColorRect")
 metadata/_custom_type_script = "uid://c01xxfdh4203b"
 
-[node name="Conductor" type="Node" parent="." unique_id=820336726]
+[node name="Conductor" type="Node" parent="." unique_id=820336726 node_paths=PackedStringArray("music_player")]
 script = ExtResource("5_via5n")
+music_player = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Conductor" unique_id=262708446]
+stream = ExtResource("6_5x0so")
 
 [node name="BossTimeline" type="Node" parent="." unique_id=1531394124 node_paths=PackedStringArray("conductor", "boss")]
 script = ExtResource("6_botaj")
