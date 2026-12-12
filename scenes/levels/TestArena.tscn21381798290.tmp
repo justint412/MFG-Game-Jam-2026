@@ -1,0 +1,531 @@
+[gd_scene format=3 uid="uid://c0khwndhdplse"]
+
+[ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
+[ext_resource type="PackedScene" uid="uid://bt358ubmnghxo" path="res://scenes/actors/boss/boss.tscn" id="2_og7a8"]
+[ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
+[ext_resource type="PackedScene" uid="uid://cjuyireta5mvf" path="res://scenes/actors/boss/attacks/boss_move.tscn" id="4_knnkj"]
+[ext_resource type="PackedScene" uid="uid://cqf2fh45veqds" path="res://scenes/actors/boss/attacks/boss_projectile_attack.tscn" id="5_t3fia"]
+[ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
+[ext_resource type="PackedScene" uid="uid://b3kg0cdtrry8s" path="res://scenes/actors/boss/attacks/boss_laser.tscn" id="6_t3fia"]
+[ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="7_wk3x3"]
+[ext_resource type="PackedScene" uid="uid://c30hctbunqic1" path="res://scenes/ui/death_screen.tscn" id="9_lssvd"]
+[ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="9_wk3x3"]
+[ext_resource type="PackedScene" uid="uid://d26nnyxetv3rb" path="res://scenes/ui/victory_screen.tscn" id="10_wk3x3"]
+
+[sub_resource type="Resource" id="Resource_nangi"]
+script = ExtResource("3_knnkj")
+attack_scene = ExtResource("4_knnkj")
+override_target = true
+target_position_override = Vector2(960, 630)
+
+[sub_resource type="Resource" id="Resource_t3fia"]
+script = ExtResource("3_knnkj")
+hit_beat = 1.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_knnkj"]
+script = ExtResource("3_knnkj")
+hit_beat = 2.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_1mn0d"]
+script = ExtResource("3_knnkj")
+hit_beat = 3.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_517dy"]
+script = ExtResource("3_knnkj")
+hit_beat = 4.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_lssvd"]
+script = ExtResource("3_knnkj")
+hit_beat = 5.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_wk3x3"]
+script = ExtResource("3_knnkj")
+hit_beat = 6.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_iwryf"]
+script = ExtResource("3_knnkj")
+hit_beat = 7.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_ke48o"]
+script = ExtResource("3_knnkj")
+hit_beat = 8.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_yq7to"]
+script = ExtResource("3_knnkj")
+hit_beat = 9.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_7s8kw"]
+script = ExtResource("3_knnkj")
+hit_beat = 10.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_yrajs"]
+script = ExtResource("3_knnkj")
+hit_beat = 11.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_5j5rb"]
+script = ExtResource("3_knnkj")
+hit_beat = 12.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_u1rt8"]
+script = ExtResource("3_knnkj")
+hit_beat = 13.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_i5eyq"]
+script = ExtResource("3_knnkj")
+hit_beat = 14.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_tytc2"]
+script = ExtResource("3_knnkj")
+hit_beat = 15.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_htjlv"]
+script = ExtResource("3_knnkj")
+hit_beat = 16.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_0yw63"]
+script = ExtResource("3_knnkj")
+hit_beat = 17.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_cuc18"]
+script = ExtResource("3_knnkj")
+hit_beat = 18.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_0lyxs"]
+script = ExtResource("3_knnkj")
+hit_beat = 19.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_muqdg"]
+script = ExtResource("3_knnkj")
+hit_beat = 20.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_it07b"]
+script = ExtResource("3_knnkj")
+hit_beat = 21.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_4h2q3"]
+script = ExtResource("3_knnkj")
+hit_beat = 22.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_860on"]
+script = ExtResource("3_knnkj")
+hit_beat = 23.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_yc5s0"]
+script = ExtResource("3_knnkj")
+hit_beat = 24.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_87tfg"]
+script = ExtResource("3_knnkj")
+hit_beat = 25.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_o256o"]
+script = ExtResource("3_knnkj")
+hit_beat = 26.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_fla2e"]
+script = ExtResource("3_knnkj")
+hit_beat = 27.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_uilfr"]
+script = ExtResource("3_knnkj")
+hit_beat = 28.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_ed1t6"]
+script = ExtResource("3_knnkj")
+hit_beat = 29.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_yh5d2"]
+script = ExtResource("3_knnkj")
+hit_beat = 30.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_2axbf"]
+script = ExtResource("3_knnkj")
+hit_beat = 31.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_fvan3"]
+script = ExtResource("3_knnkj")
+hit_beat = 32.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_2jc8i"]
+script = ExtResource("3_knnkj")
+hit_beat = 33.0
+attack_scene = ExtResource("5_t3fia")
+
+[sub_resource type="Resource" id="Resource_q7c1l"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 32.0
+hit_beat = 33.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+direction_override = Vector2(1, 1)
+
+[sub_resource type="Resource" id="Resource_e6618"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 36.0
+hit_beat = 37.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(1920, 0)
+direction_override = Vector2(-1, 1)
+
+[sub_resource type="Resource" id="Resource_xwcm5"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 40.0
+hit_beat = 41.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_xqi5r"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 44.0
+hit_beat = 45.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_idmk7"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 48.0
+hit_beat = 49.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_q3037"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 52.0
+hit_beat = 53.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_r02nk"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 56.0
+hit_beat = 57.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_pvl33"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 60.0
+hit_beat = 61.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_3shpk"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 64.0
+hit_beat = 65.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_b33lb"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 68.0
+hit_beat = 69.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_h1dwd"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 72.0
+hit_beat = 73.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_de1pt"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 76.0
+hit_beat = 77.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_tiyun"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 80.0
+hit_beat = 81.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_pek17"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 84.0
+hit_beat = 85.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_5r0l6"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 88.0
+hit_beat = 89.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="Resource" id="Resource_v5bob"]
+script = ExtResource("3_knnkj")
+telegraph_beat = 92.0
+hit_beat = 93.5
+attack_scene = ExtResource("6_t3fia")
+active_override = 1.5
+override_placement = true
+spawn_position_override = Vector2(960, 0)
+direction_override = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qkqkh"]
+size = Vector2(1920, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0uc6"]
+size = Vector2(40, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bft8k"]
+size = Vector2(40, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uawt5"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk3x3"]
+size = Vector2(200, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwryf"]
+size = Vector2(200, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4fmo"]
+size = Vector2(269, 18.732422)
+
+[node name="TestArena" type="Node2D" unique_id=1117758012]
+
+[node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
+position = Vector2(472, 848)
+scale = Vector2(0.3, 0.3)
+
+[node name="Boss" parent="." unique_id=626359558 instance=ExtResource("2_og7a8")]
+position = Vector2(959, 272)
+
+[node name="ColorRect" parent="Boss" index="0" unique_id=1950892080]
+metadata/_edit_use_anchors_ = true
+
+[node name="Conductor" parent="Boss" index="4" unique_id=820336726]
+bpm = 165.0
+loop_from_beat = 32.0
+loop_end_beat = 96.0
+
+[node name="BossTimeline" parent="Boss" index="5" unique_id=1531394124 node_paths=PackedStringArray("player")]
+player = NodePath("../../Player")
+entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_nangi"), SubResource("Resource_t3fia"), SubResource("Resource_knnkj"), SubResource("Resource_1mn0d"), SubResource("Resource_517dy"), SubResource("Resource_lssvd"), SubResource("Resource_wk3x3"), SubResource("Resource_iwryf"), SubResource("Resource_ke48o"), SubResource("Resource_yq7to"), SubResource("Resource_7s8kw"), SubResource("Resource_yrajs"), SubResource("Resource_5j5rb"), SubResource("Resource_u1rt8"), SubResource("Resource_i5eyq"), SubResource("Resource_tytc2"), SubResource("Resource_htjlv"), SubResource("Resource_0yw63"), SubResource("Resource_cuc18"), SubResource("Resource_0lyxs"), SubResource("Resource_muqdg"), SubResource("Resource_it07b"), SubResource("Resource_4h2q3"), SubResource("Resource_860on"), SubResource("Resource_yc5s0"), SubResource("Resource_87tfg"), SubResource("Resource_o256o"), SubResource("Resource_fla2e"), SubResource("Resource_uilfr"), SubResource("Resource_ed1t6"), SubResource("Resource_yh5d2"), SubResource("Resource_2axbf"), SubResource("Resource_fvan3"), SubResource("Resource_2jc8i"), SubResource("Resource_q7c1l"), SubResource("Resource_e6618"), SubResource("Resource_xwcm5"), SubResource("Resource_xqi5r"), SubResource("Resource_idmk7"), SubResource("Resource_q3037"), SubResource("Resource_r02nk"), SubResource("Resource_pvl33"), SubResource("Resource_3shpk"), SubResource("Resource_b33lb"), SubResource("Resource_h1dwd"), SubResource("Resource_de1pt"), SubResource("Resource_tiyun"), SubResource("Resource_pek17"), SubResource("Resource_5r0l6"), SubResource("Resource_v5bob")])
+
+[node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
+player = NodePath("../Player")
+boss = NodePath("../Boss")
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=148862462]
+
+[node name="Death Screen" parent="Screens" unique_id=1583612191 node_paths=PackedStringArray("player", "pause_menu") instance=ExtResource("9_lssvd")]
+visible = false
+player = NodePath("../../Player")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Victory Screen" parent="Screens" unique_id=1430144336 node_paths=PackedStringArray("boss", "pause_menu") instance=ExtResource("10_wk3x3")]
+visible = false
+boss = NodePath("../../Boss")
+pause_menu = NodePath("../../Pause/pause_menu")
+
+[node name="Pause" type="CanvasLayer" parent="." unique_id=2064957736]
+
+[node name="pause_menu" parent="Pause" unique_id=92300820 instance=ExtResource("9_wk3x3")]
+visible = false
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=525282373]
+
+[node name="Floor" type="CollisionShape2D" parent="Bounds" unique_id=1396622357]
+position = Vector2(960, 1080)
+shape = SubResource("RectangleShape2D_qkqkh")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Bounds" unique_id=374574362]
+position = Vector2(960, 20)
+shape = SubResource("RectangleShape2D_qkqkh")
+
+[node name="Wall Left" type="CollisionShape2D" parent="Bounds" unique_id=1475573308]
+position = Vector2(20, 540)
+shape = SubResource("RectangleShape2D_k0uc6")
+
+[node name="Wall Right" type="CollisionShape2D" parent="Bounds" unique_id=983160132]
+position = Vector2(1900, 540)
+shape = SubResource("RectangleShape2D_bft8k")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=646857713]
+
+[node name="Platform Left" type="StaticBody2D" parent="Platforms" unique_id=1198276301]
+position = Vector2(480, 900)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Left" unique_id=1092140694]
+shape = SubResource("RectangleShape2D_uawt5")
+one_way_collision = true
+
+[node name="Platform Right" type="StaticBody2D" parent="Platforms" unique_id=1009720878]
+position = Vector2(1440, 900)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Right" unique_id=2058661006]
+shape = SubResource("RectangleShape2D_uawt5")
+one_way_collision = true
+
+[node name="Platform Middle" type="StaticBody2D" parent="Platforms" unique_id=936443711]
+position = Vector2(860, 700)
+constant_linear_velocity = Vector2(100, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Middle" unique_id=1680184098]
+shape = SubResource("RectangleShape2D_wk3x3")
+one_way_collision = true
+
+[node name="Platform Middle2" type="StaticBody2D" parent="Platforms" unique_id=852917451]
+position = Vector2(1060, 700)
+constant_linear_velocity = Vector2(-100, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Middle2" unique_id=1335737429]
+shape = SubResource("RectangleShape2D_iwryf")
+one_way_collision = true
+
+[node name="Platform Left top" type="StaticBody2D" parent="Platforms" unique_id=1162258406]
+position = Vector2(1360, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Left top" unique_id=1351885119]
+position = Vector2(-10.000004, -34.000004)
+shape = SubResource("RectangleShape2D_t4fmo")
+one_way_collision = true
+
+[node name="Platform Right Top" type="StaticBody2D" parent="Platforms/Platform Left top" unique_id=893012701]
+top_level = true
+position = Vector2(580, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Left top/Platform Right Top" unique_id=382672559]
+position = Vector2(-10.000004, -34.000004)
+shape = SubResource("RectangleShape2D_t4fmo")
+one_way_collision = true
+
+[node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("7_wk3x3")]
+visibility_layer = 0
+position = Vector2(960, 0)
+scale = Vector2(1e-05, 1e-05)
+damage_amount = 1
+
+[node name="Top Right" parent="LaserPillar" unique_id=397007084 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1320, 500)
+rotation = 0.7853982
+scale = Vector2(0.49999994, 0.49999994)
+attack_interval = 2.0
+damage_amount = 2
+
+[node name="Middle Right" parent="LaserPillar" unique_id=32444544 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1720, 600)
+rotation = 0.7853982
+scale = Vector2(0.5, 0.5)
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Top Left" parent="LaserPillar" unique_id=1441311736 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(600, 500)
+rotation = -0.7853982
+scale = Vector2(0.49999997, 0.49999997)
+attack_interval = 2.0
+damage_amount = 2
+
+[node name="Middle Left" parent="LaserPillar" unique_id=1314817458 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(200, 600)
+rotation = 5.497787
+scale = Vector2(0.5, 0.5)
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Bottom Left" parent="LaserPillar" unique_id=1377157970 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(770, 730)
+rotation = 0.7853982
+scale = Vector2(0.5, 0.5)
+attack_interval = 2.5
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Bottom Right" parent="LaserPillar" unique_id=936822371 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1150, 730)
+rotation = -0.7853982
+scale = Vector2(0.5, 0.5)
+attack_interval = 2.5
+telegraph_duration = 0.3
+damage_amount = 1
+
+[editable path="Boss"]

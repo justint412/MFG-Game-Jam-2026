@@ -7,12 +7,14 @@ extends Node
 @export var conductor: Conductor
 @export var boss: Node2D
 @export var player: Node2D
+@export_tool_button("Sort by hit beat") var sort_button = _sort_entries_by_hit_beat
 @export var entries: Array[BossTimelineEntry] = []:
 	set(value):
 		entries = value
 		for i in entries.size():
 			if entries[i] == null:
 				entries[i]= BossTimelineEntry.new()
+
 
 ## The next entry to fire.
 var _next_index: int = 0
@@ -73,3 +75,11 @@ func _on_conductor_looped(loop_beat: float) -> void:
 	_next_index = 0
 	while _next_index< entries.size() and entries[_next_index].spawn_beat < loop_beat:
 		_next_index += 1
+
+func _sort_entries_by_hit_beat () -> void:
+	var sorted: Array[BossTimelineEntry] = entries.duplicate()
+	sorted.sort_custom(func(a: BossTimelineEntry, b: BossTimelineEntry) -> bool:
+		return a.hit_beat < b.hit_beat
+		)
+	entries = sorted
+	notify_property_list_changed()
