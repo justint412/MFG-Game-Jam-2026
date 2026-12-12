@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://c6y0b5um747mn"]
 
 [ext_resource type="Script" uid="uid://bawy6mflkyar0" path="res://scripts/test_vn_scene.gd" id="1_fjau0"]
-[ext_resource type="Texture2D" uid="uid://b0p5w8hh01ojf" path="res://assets/placeholder background/katanazeroref.png" id="1_g305p"]
 [ext_resource type="PackedScene" uid="uid://c2mkclxw71v1g" path="res://scenes/actors/player/VNCharacterSpriteGluon.tscn" id="2_fjau0"]
+[ext_resource type="Texture2D" uid="uid://br5hsyifbuxu" path="res://assets/sprites/environment/sunset/sky.png" id="2_lns40"]
 [ext_resource type="PackedScene" uid="uid://boqmjm5b2qj1f" path="res://scenes/ui/dialogue_ui.tscn" id="3_eggrx"]
+[ext_resource type="Texture2D" uid="uid://bj4lws0kwcmp1" path="res://assets/sprites/environment/sunset/sun.png" id="3_qulut"]
+[ext_resource type="Texture2D" uid="uid://bvx31imdgv8ki" path="res://assets/sprites/environment/sunset/far-buildings.png" id="4_kacr4"]
 [ext_resource type="AudioStream" uid="uid://cmogrhx4pjitu" path="res://assets/audio/music/test_music/vn mode_test.ogg" id="5_eggrx"]
+[ext_resource type="Texture2D" uid="uid://c7ndgn7rql3l0" path="res://assets/sprites/environment/sunset/near-buildings.png" id="5_lhe4i"]
 [ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="7_b4e7m"]
 
 [node name="MainScene" type="Node2D" unique_id=152626342]
@@ -13,14 +16,43 @@ script = ExtResource("1_fjau0")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774874878]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=2112880799]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_g305p")
-expand_mode = 1
+[node name="sky" type="Parallax2D" parent="CanvasLayer" unique_id=1207416206]
+repeat_size = Vector2(240, 0)
+autoscroll = Vector2(-4, 0)
+repeat_times = 13
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/sky" unique_id=584671556]
+scale = Vector2(3, 3)
+texture = ExtResource("2_lns40")
+centered = false
+
+[node name="sun" type="Parallax2D" parent="CanvasLayer" unique_id=1472098210]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/sun" unique_id=1910163984]
+position = Vector2(505, 120)
+scale = Vector2(3, 3)
+texture = ExtResource("3_qulut")
+centered = false
+
+[node name="far buildings" type="Parallax2D" parent="CanvasLayer" unique_id=1378337912]
+repeat_size = Vector2(432, 0)
+autoscroll = Vector2(-8, 0)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/far buildings" unique_id=1254636588]
+scale = Vector2(3, 3)
+texture = ExtResource("4_kacr4")
+centered = false
+
+[node name="close buildings" type="Parallax2D" parent="CanvasLayer" unique_id=923278840]
+repeat_size = Vector2(1200, 0)
+autoscroll = Vector2(-16, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/close buildings" unique_id=1538793947]
+scale = Vector2(3, 3)
+texture = ExtResource("5_lhe4i")
+centered = false
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=503369706]
 

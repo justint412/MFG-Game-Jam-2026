@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://c0khwndhdplse"]
 
+[ext_resource type="Texture2D" uid="uid://cdtesm3h32hji" path="res://assets/sprites/environment/cityskyline/back.png" id="1_yq7to"]
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
+[ext_resource type="Texture2D" uid="uid://ds67fbstbuard" path="res://assets/sprites/environment/cityskyline/buildings.png" id="2_7s8kw"]
 [ext_resource type="PackedScene" uid="uid://bt358ubmnghxo" path="res://scenes/actors/boss/boss.tscn" id="2_og7a8"]
 [ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
+[ext_resource type="Texture2D" uid="uid://q1a7yhb5jxmy" path="res://assets/sprites/environment/cityskyline/front.png" id="3_yrajs"]
 [ext_resource type="PackedScene" uid="uid://cjuyireta5mvf" path="res://scenes/actors/boss/attacks/boss_move.tscn" id="4_knnkj"]
 [ext_resource type="PackedScene" uid="uid://cqf2fh45veqds" path="res://scenes/actors/boss/attacks/boss_projectile_attack.tscn" id="5_t3fia"]
 [ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
@@ -204,6 +207,38 @@ size = Vector2(40, 1080)
 size = Vector2(320, 16)
 
 [node name="TestArena" type="Node2D" unique_id=1117758012]
+
+[node name="Background" type="Node2D" parent="." unique_id=1137424412]
+
+[node name="back" type="Parallax2D" parent="Background" unique_id=1642568913]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1728, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/back" unique_id=379364378]
+scale = Vector2(6, 6)
+texture = ExtResource("1_yq7to")
+centered = false
+
+[node name="buildings" type="Parallax2D" parent="Background" unique_id=294483312]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(1728, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/buildings" unique_id=1923026410]
+scale = Vector2(6, 6)
+texture = ExtResource("2_7s8kw")
+centered = false
+
+[node name="front" type="Parallax2D" parent="Background" unique_id=430447498]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1728, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/front" unique_id=1971159724]
+scale = Vector2(6, 6)
+texture = ExtResource("3_yrajs")
+centered = false
 
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
 position = Vector2(472, 848)
