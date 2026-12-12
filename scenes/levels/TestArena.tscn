@@ -203,6 +203,15 @@ size = Vector2(40, 1080)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uawt5"]
 size = Vector2(320, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk3x3"]
+size = Vector2(200, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwryf"]
+size = Vector2(200, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4fmo"]
+size = Vector2(269, 18.732422)
+
 [node name="TestArena" type="Node2D" unique_id=1117758012]
 
 [node name="Player" parent="." unique_id=1901235005 instance=ExtResource("2_6n88a")]
@@ -224,10 +233,6 @@ loop_end_beat = 96.0
 player = NodePath("../../Player")
 entries = Array[ExtResource("3_knnkj")]([SubResource("Resource_nangi"), SubResource("Resource_t3fia"), SubResource("Resource_knnkj"), SubResource("Resource_1mn0d"), SubResource("Resource_517dy"), SubResource("Resource_lssvd"), SubResource("Resource_wk3x3"), SubResource("Resource_iwryf"), SubResource("Resource_ke48o"), SubResource("Resource_yq7to"), SubResource("Resource_7s8kw"), SubResource("Resource_yrajs"), SubResource("Resource_5j5rb"), SubResource("Resource_u1rt8"), SubResource("Resource_i5eyq"), SubResource("Resource_tytc2"), SubResource("Resource_htjlv"), SubResource("Resource_0yw63"), SubResource("Resource_cuc18"), SubResource("Resource_0lyxs"), SubResource("Resource_muqdg"), SubResource("Resource_it07b"), SubResource("Resource_4h2q3"), SubResource("Resource_860on"), SubResource("Resource_yc5s0"), SubResource("Resource_87tfg"), SubResource("Resource_o256o"), SubResource("Resource_fla2e"), SubResource("Resource_uilfr"), SubResource("Resource_ed1t6"), SubResource("Resource_yh5d2"), SubResource("Resource_2axbf"), SubResource("Resource_fvan3"), SubResource("Resource_2jc8i"), SubResource("Resource_q7c1l")])
 
-[node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("7_wk3x3")]
-position = Vector2(-327, -420)
-damage_amount = 1
-
 [node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
 player = NodePath("../Player")
 boss = NodePath("../Boss")
@@ -235,16 +240,19 @@ boss = NodePath("../Boss")
 [node name="Screens" type="CanvasLayer" parent="." unique_id=148862462]
 
 [node name="Death Screen" parent="Screens" unique_id=1583612191 node_paths=PackedStringArray("player", "pause_menu") instance=ExtResource("9_lssvd")]
+visible = false
 player = NodePath("../../Player")
 pause_menu = NodePath("../../Pause/pause_menu")
 
 [node name="Victory Screen" parent="Screens" unique_id=1430144336 node_paths=PackedStringArray("boss", "pause_menu") instance=ExtResource("10_wk3x3")]
+visible = false
 boss = NodePath("../../Boss")
 pause_menu = NodePath("../../Pause/pause_menu")
 
 [node name="Pause" type="CanvasLayer" parent="." unique_id=2064957736]
 
 [node name="pause_menu" parent="Pause" unique_id=92300820 instance=ExtResource("9_wk3x3")]
+visible = false
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=525282373]
 
@@ -281,10 +289,92 @@ shape = SubResource("RectangleShape2D_uawt5")
 one_way_collision = true
 
 [node name="Platform Middle" type="StaticBody2D" parent="Platforms" unique_id=936443711]
-position = Vector2(960, 700)
+position = Vector2(860, 700)
+constant_linear_velocity = Vector2(100, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Middle" unique_id=1680184098]
-shape = SubResource("RectangleShape2D_uawt5")
+shape = SubResource("RectangleShape2D_wk3x3")
 one_way_collision = true
+
+[node name="Platform Middle2" type="StaticBody2D" parent="Platforms" unique_id=852917451]
+position = Vector2(1060, 700)
+constant_linear_velocity = Vector2(-100, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Middle2" unique_id=1335737429]
+shape = SubResource("RectangleShape2D_iwryf")
+one_way_collision = true
+
+[node name="Platform Left top" type="StaticBody2D" parent="Platforms" unique_id=1162258406]
+position = Vector2(1360, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Left top" unique_id=1351885119]
+position = Vector2(-10.000004, -34.000004)
+shape = SubResource("RectangleShape2D_t4fmo")
+one_way_collision = true
+
+[node name="Platform Right Top" type="StaticBody2D" parent="Platforms/Platform Left top" unique_id=893012701]
+top_level = true
+position = Vector2(580, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform Left top/Platform Right Top" unique_id=382672559]
+position = Vector2(-10.000004, -34.000004)
+shape = SubResource("RectangleShape2D_t4fmo")
+one_way_collision = true
+
+[node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("7_wk3x3")]
+visibility_layer = 0
+position = Vector2(960, 0)
+scale = Vector2(1e-05, 1e-05)
+damage_amount = 1
+
+[node name="Top Right" parent="LaserPillar" unique_id=397007084 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1320, 500)
+rotation = 0.7853982
+scale = Vector2(0.49999994, 0.49999994)
+attack_interval = 2.0
+damage_amount = 2
+
+[node name="Middle Right" parent="LaserPillar" unique_id=32444544 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1720, 600)
+rotation = 0.7853982
+scale = Vector2(0.5, 0.5)
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Top Left" parent="LaserPillar" unique_id=1441311736 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(600, 500)
+rotation = -0.7853982
+scale = Vector2(0.49999997, 0.49999997)
+attack_interval = 2.0
+damage_amount = 2
+
+[node name="Middle Left" parent="LaserPillar" unique_id=1314817458 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(200, 600)
+rotation = 5.497787
+scale = Vector2(0.5, 0.5)
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Bottom Left" parent="LaserPillar" unique_id=1377157970 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(770, 730)
+rotation = 0.7853982
+scale = Vector2(0.5, 0.5)
+attack_interval = 2.5
+telegraph_duration = 0.3
+damage_amount = 1
+
+[node name="Bottom Right" parent="LaserPillar" unique_id=936822371 instance=ExtResource("7_wk3x3")]
+top_level = true
+position = Vector2(1150, 730)
+rotation = -0.7853982
+scale = Vector2(0.5, 0.5)
+attack_interval = 2.5
+telegraph_duration = 0.3
+damage_amount = 1
 
 [editable path="Boss"]
