@@ -4,7 +4,7 @@ extends Area2D
 
 var travel_direction: Vector2 = Vector2.LEFT
 
-@export var speed: float = 500.0
+@export var speed: float = 350.0
 @export var damage_amount: int = 2
 @export var lifetime_seconds: float = 5.0
 
