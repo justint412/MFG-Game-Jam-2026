@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cdlqb1ngymvtv" path="res://scenes/combat/LaserPillarSolid.tscn" id="2_fifu2"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="3_5p8d2"]
 [ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="4_fifu2"]
+[ext_resource type="Script" uid="uid://cbul45xdi2jrn" path="res://scenes/levels/VNCutin1.gd" id="5_5p8d2"]
+[ext_resource type="PackedScene" uid="uid://u1at3ic7tq7g" path="res://scenes/narrative/VNCutin1.tscn" id="6_voojc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ei3a0"]
 size = Vector2(23, 352)
@@ -32,9 +34,18 @@ size = Vector2(78, 78)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1wbb0"]
 size = Vector2(23, 502.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmwfg"]
+size = Vector2(22.5, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8r3i"]
+size = Vector2(25, 82)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_b3muo"]
+b = Vector2(-1, -328)
+
 [node name="TestTutorial" type="Node2D" unique_id=1047281155]
 
-[node name="Player" parent="." unique_id=1901235005 instance=ExtResource("1_r5atf")]
+[node name="Player" parent="." unique_id=1901235005 groups=["Player"] instance=ExtResource("1_r5atf")]
 position = Vector2(-555, -98)
 scale = Vector2(0.3, 0.3)
 
@@ -207,6 +218,14 @@ offset_right = 11.5
 offset_bottom = 251.75
 color = Color(0, 0, 0, 1)
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain" unique_id=158169627]
+position = Vector2(298.75, 439.5)
+shape = SubResource("RectangleShape2D_fmwfg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Terrain" unique_id=858034018]
+position = Vector2(733.5, 440)
+shape = SubResource("RectangleShape2D_e8r3i")
+
 [node name="LaserPillarSolid" parent="." unique_id=1530877009 instance=ExtResource("2_fifu2")]
 position = Vector2(2682, -102)
 scale = Vector2(1, 0.2)
@@ -232,3 +251,13 @@ telegraph_duration = 0.25
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=952396296]
 
 [node name="pause_menu" parent="CanvasLayer" unique_id=92300820 instance=ExtResource("4_fifu2")]
+
+[node name="TriggerScene1" type="Area2D" parent="." unique_id=1687313968]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("5_5p8d2")
+dialogue_scene = ExtResource("6_voojc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerScene1" unique_id=101819349]
+position = Vector2(481, -20)
+shape = SubResource("SegmentShape2D_b3muo")

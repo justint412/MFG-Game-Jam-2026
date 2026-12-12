@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dugsa0pe8cpuv"]
+
+[ext_resource type="PackedScene" uid="uid://i8c14jrjxiq8" path="res://scenes/ui/main_menu.tscn" id="1_72ix8"]
+
+[node name="Main" type="Node2D" unique_id=580467984]
+
+[node name="main_menu" parent="." unique_id=2136910793 instance=ExtResource("1_72ix8")]
+offset_left = 645.0
+offset_top = 384.0
+offset_right = 645.0
+offset_bottom = 384.0

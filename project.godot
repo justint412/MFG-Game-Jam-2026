@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="New Game Project"
-run/main_scene="uid://c0khwndhdplse"
+run/main_scene="uid://d23wpetq2nnvu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://bk0fqw3wjxtcf"
 
 [display]
 

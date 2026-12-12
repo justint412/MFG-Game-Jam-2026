@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://thjqt8qeh8d4"]
+
+[ext_resource type="Script" uid="uid://dt4lixdcagn6w" path="res://scenes/levels/start_black_screen.gd" id="1_wkqn7"]
+[ext_resource type="FontFile" uid="uid://biullrb7yfj22" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="2_0l6kt"]
+
+[node name="StartBlackScreen" type="Node2D" unique_id=1523852796]
+script = ExtResource("1_wkqn7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=855524349]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1360715643]
+offset_right = 1282.0
+offset_bottom = 718.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1248789792]
+offset_left = 525.0
+offset_top = 647.0
+offset_right = 1313.0
+offset_bottom = 743.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_0l6kt")
+theme_override_fonts/bold_font = ExtResource("2_0l6kt")
+theme_override_font_sizes/normal_font_size = 27
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "Year 26XX, Vespirvea Sector, Forlorn Laboratory, NQ-04 | S-94B | 044.38"
+fit_content = true
