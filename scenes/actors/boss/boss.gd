@@ -26,3 +26,12 @@ func _on_health_component_died() -> void:
 ## DEBUG: check if conductor  is ticking
 func _on_beat_hit(beat_number: int) -> void:
 	print("Beat:", beat_number, " | time to next: ", $Conductor.get_time_to_next_beat())
+
+## move boss to the world position
+var _move_tween: Tween
+func move_to (target: Vector2, seconds: float) -> void:
+	if _move_tween != null and _move_tween.is_valid():
+		_move_tween.kill()
+	_move_tween = create_tween()
+	_move_tween.tween_property(self, "global_position", target, seconds) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

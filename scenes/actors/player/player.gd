@@ -9,9 +9,7 @@ enum PlayerState { IDLE, BLOCKING, DASHING }
 
 
 ## Movement vars
-const SPEED: float = 300.0
-const JUMP_VELOCITY: float = -520.0
-const GRAVITY: float = 1400.0
+const SPEED: float = 450.0
 const CROUCH_SPEED_MULTIPLIER: float = 0.4
 
 
@@ -30,6 +28,12 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 @export var attack_cost: float = 10.0
 @export var attack_cooldown_time: float = 0.2
 
+@export_group("jump")
+@export var jump_height: float = 260.0
+@export var jump_time_to_apex: float = 0.4
+@export var max_air_jumps: int = 1
+@export_range(0.0, 1.0) var jump_cut_multiplier: float = 0.45
+@export_group("")
 
 ## Emitted every frame stamina changes. Hook a stamina bar up to this.
 signal stamina_changed(current_stamina: float, maximum_stamina: float)
@@ -49,10 +53,14 @@ var _last_damage_direction: Vector2 = Vector2.ZERO
 var _last_valid_facing: Vector2 = Vector2.RIGHT
 var _dash_velocity: Vector2 = Vector2.ZERO
 var _dash_time_remaining: float = 0.0
+var _gravity: float = 0.0
+var _jump_velocity: float = 0.0
+var _air_jumps_remaining: int = 0
 
 ## Wires component signals and configures default player vals
 func _ready() -> void:
 	stamina = max_stamina
+	_recalculate_jump_physics()
 	health_component.damaged.connect(_on_health_component_damaged)
 	health_component.died.connect(_on_health_component_died)
 	parry_window_timer.one_shot = true
@@ -84,15 +92,27 @@ func _physics_process(delta: float) -> void:
 
 # Movement
 
+func _recalculate_jump_physics() -> void:
+	_gravity = 2.0 * jump_height / (jump_time_to_apex * jump_time_to_apex)
+	_jump_velocity = -2.0 * jump_height / jump_time_to_apex
+
 ## Adds downward velocity only while airborne.
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+		velocity.y += _gravity * delta
 
 ## Sets upward velocity on a fresh jump press.
 func _handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if is_on_floor():
+		_air_jumps_remaining = max_air_jumps
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			velocity.y = _jump_velocity
+		elif _air_jumps_remaining > 0:
+			_air_jumps_remaining -= 1
+			velocity.y = _jump_velocity
+		if Input.is_action_just_released("jump") and velocity.y < 0.0:
+			velocity.y *= jump_cut_multiplier
 
 ## Sets horizontal velocity, slowed while crouching.
 func _handle_horizontal_movement() -> void:

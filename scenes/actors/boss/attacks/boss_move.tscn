@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cjuyireta5mvf"]
+
+[ext_resource type="Script" uid="uid://ud35h1wsjrk2" path="res://scenes/actors/boss/attacks/boss_move.gd" id="1_iigdc"]
+
+[node name="BossMove" type="Node2D" unique_id=1479758781]
+script = ExtResource("1_iigdc")
+windup_beats = 0.0
+active_beats = 2.0
+recovery_beats = 0.0
