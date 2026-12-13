@@ -4,11 +4,17 @@
 [ext_resource type="Script" uid="uid://cpjs53cqdjwd4" path="res://scenes/levels/test_arena.gd" id="1_ke48o"]
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
 [ext_resource type="PackedScene" uid="uid://bt358ubmnghxo" path="res://scenes/actors/boss/boss.tscn" id="2_og7a8"]
+[ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="5_lssvd"]
 [ext_resource type="PackedScene" uid="uid://b78ylilc1s7pl" path="res://scenes/ui/player_hud.tscn" id="6_knnkj"]
+[ext_resource type="PackedScene" uid="uid://cjuyireta5mvf" path="res://scenes/actors/boss/attacks/boss_move.tscn" id="6_wk3x3"]
 [ext_resource type="PackedScene" uid="uid://q4boasbk3p7g" path="res://scenes/combat/LaserPillar.tscn" id="7_wk3x3"]
 [ext_resource type="PackedScene" uid="uid://c30hctbunqic1" path="res://scenes/ui/death_screen.tscn" id="9_lssvd"]
 [ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="9_wk3x3"]
 [ext_resource type="PackedScene" uid="uid://d26nnyxetv3rb" path="res://scenes/ui/victory_screen.tscn" id="10_wk3x3"]
+
+[sub_resource type="Resource" id="Resource_iwryf"]
+script = ExtResource("5_lssvd")
+attack_scene = ExtResource("6_wk3x3")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkqkh"]
 size = Vector2(1920, 40)
@@ -49,9 +55,6 @@ position = Vector2(959, 272)
 [node name="ColorRect" parent="Boss" index="0" unique_id=1950892080]
 metadata/_edit_use_anchors_ = true
 
-[node name="HealthComponent" parent="Boss" index="1" unique_id=2026793962]
-maximum_health = 1
-
 [node name="Conductor" parent="Boss" index="4" unique_id=820336726]
 bpm = 165.0
 loop_from_beat = 32.0
@@ -59,6 +62,7 @@ loop_end_beat = 96.0
 
 [node name="BossTimeline" parent="Boss" index="5" unique_id=1531394124 node_paths=PackedStringArray("player")]
 player = NodePath("../../Player")
+entries = Array[ExtResource("5_lssvd")]([SubResource("Resource_iwryf")])
 
 [node name="PlayerHud" parent="." unique_id=55318552 node_paths=PackedStringArray("player", "boss") instance=ExtResource("6_knnkj")]
 player = NodePath("../Player")
