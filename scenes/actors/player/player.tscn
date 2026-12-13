@@ -9,9 +9,10 @@
 [ext_resource type="Script" uid="uid://diedvam4pjps7" path="res://scripts/weapon.gd" id="5_g2g7f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sytx"]
-size = Vector2(20, 40)
+size = Vector2(72.5, 216)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkqkh"]
+size = Vector2(73.5, 58)
 
 [node name="Player" type="CharacterBody2D" unique_id=1901235005]
 collision_layer = 2
@@ -32,6 +33,7 @@ color = Color(0.11372549, 1, 1, 1)
 polygon = PackedVector2Array(0, -10, 210, -10, 250, 0, 210, 10, 0, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1685867806]
+position = Vector2(75.25, 6)
 shape = SubResource("RectangleShape2D_5sytx")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=11982428]
@@ -45,6 +47,7 @@ script = ExtResource("3_yg5k4")
 metadata/_custom_type_script = "uid://diy43kwqp52um"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=702222919]
+position = Vector2(75.75, -5)
 shape = SubResource("RectangleShape2D_qkqkh")
 
 [node name="ParryWindowTimer" type="Timer" parent="." unique_id=1842675246]

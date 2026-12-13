@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bthjupiu1dgce"]
 
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="1_0ekl4"]
+[ext_resource type="Script" uid="uid://bm0m70c3noxlo" path="res://scenes/levels/test_tutorial_2.gd" id="1_k8eko"]
 [ext_resource type="PackedScene" uid="uid://cdlqb1ngymvtv" path="res://scenes/combat/LaserPillarSolid.tscn" id="2_6reaj"]
 [ext_resource type="PackedScene" uid="uid://d3iyjxf7f2f0t" path="res://assets/sprites/environment/Platform.tscn" id="3_pjuyg"]
+[ext_resource type="Script" uid="uid://d0j18palykivi" path="res://scenes/levels/allow_parry.gd" id="5_2jcj1"]
+[ext_resource type="Script" uid="uid://b04o75ttg3rkx" path="res://scenes/levels/VNCutin3.gd" id="6_ytxtq"]
+[ext_resource type="PackedScene" uid="uid://ck47y1lhgk5ky" path="res://scenes/narrative/VNCutin3.tscn" id="7_nmrtk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3muo"]
 size = Vector2(23, 702)
@@ -25,7 +29,14 @@ size = Vector2(92.5, 151.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5cvow"]
 size = Vector2(39.5, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wbb0"]
+size = Vector2(318, 872)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmwfg"]
+size = Vector2(247.5, 914.5)
+
 [node name="TestTutorial2" type="Node2D" unique_id=1864702780]
+script = ExtResource("1_k8eko")
 
 [node name="Player" parent="." unique_id=1901235005 groups=["Player"] instance=ExtResource("1_0ekl4")]
 position = Vector2(-1, -575)
@@ -107,13 +118,13 @@ shape = SubResource("RectangleShape2D_k37tj")
 [node name="ColorRect4" type="ColorRect" parent="Terrain" unique_id=1477064611]
 z_index = 1
 offset_left = 1588.0
-offset_top = -300.0
+offset_top = -398.195
 offset_right = 1628.0
-offset_bottom = -260.0
+offset_bottom = -358.195
 color = Color(0, 0, 0, 1)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Terrain" unique_id=1984981387]
-position = Vector2(1608.25, -280)
+position = Vector2(1608.25, -378.005)
 shape = SubResource("RectangleShape2D_5cvow")
 
 [node name="PitHazard" parent="." unique_id=1530877009 instance=ExtResource("2_6reaj")]
@@ -125,22 +136,92 @@ scale = Vector2(1, 5)
 position = Vector2(1259, -168)
 scale = Vector2(1, 0.5)
 
-[node name="LaserPillarSolid2" parent="." unique_id=1828858632 instance=ExtResource("2_6reaj")]
-position = Vector2(1910, -167)
-scale = Vector2(1, 0.5)
-
 [node name="LaserPillarSolid3" parent="." unique_id=348413565 instance=ExtResource("2_6reaj")]
-position = Vector2(1608, -300)
+position = Vector2(1608, -398)
 scale = Vector2(1, 0.5)
 
 [node name="LaserPillarSolid4" parent="." unique_id=1129622466 instance=ExtResource("2_6reaj")]
-position = Vector2(3752, -368)
+position = Vector2(3745, -567)
+scale = Vector2(1, 1.5)
 
 [node name="LaserPillarSolid5" parent="." unique_id=1638318947 instance=ExtResource("2_6reaj")]
-position = Vector2(3810, -367)
+position = Vector2(3809, -567)
+scale = Vector2(1, 1.5)
 
 [node name="LaserPillarSolid6" parent="." unique_id=215920281 instance=ExtResource("2_6reaj")]
-position = Vector2(3868, -368)
+position = Vector2(3869, -567)
+scale = Vector2(1, 1.5)
 
 [node name="LaserPillarSolid7" parent="." unique_id=2019905063 instance=ExtResource("2_6reaj")]
-position = Vector2(3926, -369)
+position = Vector2(3926, -567)
+scale = Vector2(1, 1.5)
+
+[node name="AllowSpecialParry" type="Area2D" parent="." unique_id=469202106]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("5_2jcj1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AllowSpecialParry" unique_id=1862500598]
+position = Vector2(3142, -403)
+shape = SubResource("RectangleShape2D_1wbb0")
+
+[node name="LaserPillarSolid8" parent="." unique_id=613543307 instance=ExtResource("2_6reaj")]
+position = Vector2(3981, -567)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid9" parent="." unique_id=1744004505 instance=ExtResource("2_6reaj")]
+position = Vector2(4039, -566)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid13" parent="." unique_id=1657334659 instance=ExtResource("2_6reaj")]
+position = Vector2(4093, -566)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid14" parent="." unique_id=1917594212 instance=ExtResource("2_6reaj")]
+position = Vector2(4157, -566)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid15" parent="." unique_id=1342991232 instance=ExtResource("2_6reaj")]
+position = Vector2(4217, -566)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid16" parent="." unique_id=1302188665 instance=ExtResource("2_6reaj")]
+position = Vector2(4274, -566)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid17" parent="." unique_id=764992573 instance=ExtResource("2_6reaj")]
+position = Vector2(1845, -168)
+scale = Vector2(1, 0.5)
+
+[node name="LaserPillarSolid18" parent="." unique_id=633940712 instance=ExtResource("2_6reaj")]
+position = Vector2(2496, -167)
+scale = Vector2(1, 0.5)
+
+[node name="LaserPillarSolid20" parent="." unique_id=452114869 instance=ExtResource("2_6reaj")]
+position = Vector2(4331, -567)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid21" parent="." unique_id=980582944 instance=ExtResource("2_6reaj")]
+position = Vector2(4395, -567)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid22" parent="." unique_id=1678117875 instance=ExtResource("2_6reaj")]
+position = Vector2(4455, -567)
+scale = Vector2(1, 1.5)
+
+[node name="LaserPillarSolid23" parent="." unique_id=1320022080 instance=ExtResource("2_6reaj")]
+position = Vector2(4512, -567)
+scale = Vector2(1, 1.5)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1287036650]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("6_ytxtq")
+dialogue_scene = ExtResource("7_nmrtk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1513762524]
+position = Vector2(3594.75, -425.75)
+shape = SubResource("RectangleShape2D_fmwfg")
+
+[node name="DullahanSpawnPoint" type="Marker2D" parent="." unique_id=126270009]
+position = Vector2(2937, -191)

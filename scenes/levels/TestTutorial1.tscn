@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="4_fifu2"]
 [ext_resource type="Script" uid="uid://cbul45xdi2jrn" path="res://scenes/levels/VNCutin1.gd" id="5_5p8d2"]
 [ext_resource type="PackedScene" uid="uid://u1at3ic7tq7g" path="res://scenes/narrative/VNCutin1.tscn" id="6_voojc"]
+[ext_resource type="Script" uid="uid://byp7qed447hmn" path="res://scenes/levels/Tutorial_Transition.gd" id="7_yj7aa"]
+[ext_resource type="PackedScene" uid="uid://ff4l47fyjy1k" path="res://scenes/levels/Fade_Out.tscn" id="8_wlsnq"]
+[ext_resource type="Script" uid="uid://bidroqgtvnc12" path="res://scenes/levels/Tutorial_transition2.gd" id="9_rp4g5"]
+[ext_resource type="Script" uid="uid://cxxjbuol5e1xg" path="res://scenes/levels/trigger_scene_2.gd" id="10_kece0"]
+[ext_resource type="PackedScene" uid="uid://bfwppkfd3jxq4" path="res://scenes/narrative/VNCutin2.tscn" id="11_jfj66"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ei3a0"]
 size = Vector2(23, 352)
@@ -40,8 +45,23 @@ size = Vector2(23.5, 82)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8r3i"]
 size = Vector2(23, 83)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_b3muo"]
-b = Vector2(2, -278)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kece0"]
+size = Vector2(112.5, 794.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2xhq"]
+size = Vector2(716, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfw8i"]
+size = Vector2(185, 3023.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1ggn"]
+size = Vector2(132, 3045)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bxjnv"]
+size = Vector2(713, 214)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfj66"]
+size = Vector2(91, 791)
 
 [node name="TestTutorial" type="Node2D" unique_id=1047281155]
 
@@ -226,15 +246,15 @@ position = Vector2(733.5, 439.5)
 shape = SubResource("RectangleShape2D_e8r3i")
 
 [node name="LaserPillarSolid" parent="." unique_id=1530877009 instance=ExtResource("2_fifu2")]
-position = Vector2(2682, -102)
-scale = Vector2(1, 0.2)
+position = Vector2(2678, -182)
+scale = Vector2(1, 0.4)
 
 [node name="LaserPillarSolid - 2" parent="." unique_id=1573578702 instance=ExtResource("2_fifu2")]
-position = Vector2(2868, -101)
-scale = Vector2(1, 0.2)
+position = Vector2(2970, -262)
+scale = Vector2(1, 0.6)
 
 [node name="LaserPillarSolid - 3" parent="." unique_id=1976153957 instance=ExtResource("2_fifu2")]
-position = Vector2(3044, -102)
+position = Vector2(3185, -103)
 scale = Vector2(1, 0.2)
 
 [node name="LaserPillar" parent="." unique_id=1153798899 instance=ExtResource("3_5p8d2")]
@@ -258,5 +278,54 @@ script = ExtResource("5_5p8d2")
 dialogue_scene = ExtResource("6_voojc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerScene1" unique_id=101819349]
-position = Vector2(479, 0)
-shape = SubResource("SegmentShape2D_b3muo")
+position = Vector2(385.75, -387.75)
+shape = SubResource("RectangleShape2D_kece0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1295403239]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("7_yj7aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1093585348]
+top_level = true
+position = Vector2(5232, 1300)
+shape = SubResource("RectangleShape2D_n2xhq")
+
+[node name="Fade_Out" parent="Area2D" unique_id=1460111890 instance=ExtResource("8_wlsnq")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1147065672]
+z_index = -1
+offset_left = 4525.0
+offset_top = 7.0
+offset_right = 6036.0
+offset_bottom = 3257.0
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1848158090]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=996068923]
+position = Vector2(4965, 1508.375)
+shape = SubResource("RectangleShape2D_tfw8i")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1135563241]
+position = Vector2(5523, 1495.5)
+shape = SubResource("RectangleShape2D_p1ggn")
+
+[node name="Transition_Level" type="Area2D" parent="." unique_id=1943318532]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("9_rp4g5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Transition_Level" unique_id=423264869]
+position = Vector2(5230.5, 2912)
+shape = SubResource("RectangleShape2D_bxjnv")
+
+[node name="TriggerScene2" type="Area2D" parent="." unique_id=1143498480]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("10_kece0")
+dialogue_scene = ExtResource("11_jfj66")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerScene2" unique_id=2077773719]
+position = Vector2(3752, -394.5)
+shape = SubResource("RectangleShape2D_jfj66")

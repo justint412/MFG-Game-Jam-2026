@@ -57,6 +57,7 @@ const CROUCH_SPEED_MULTIPLIER: float = 0.4
 signal stamina_changed(current_stamina: float, maximum_stamina: float)
 signal player_died
 signal attack_started(direction: Vector2)
+signal successful_parry
 
 
 
@@ -248,6 +249,7 @@ func try_intercept_damage(damage_data: DamageData) -> bool:
 	if not _is_hit_within_block_arc(damage_data):
 		return false
 	if is_within_parry_window:
+		successful_parry.emit()
 		return true
 	damage_data.amount = maxi(0, damage_data.amount - block_flat_reduction)
 	return damage_data.amount == 0
