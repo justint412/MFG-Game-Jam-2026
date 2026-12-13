@@ -9,11 +9,11 @@ var dialogue_index : int = 0
 const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
 	"Gluon: ... Vern. The building is dancing.",
-	"Dullahan: Oh! Yes, I believe we are experiencing some seismic activity.
+	"Vern: Oh! Yes, I believe we are experiencing some seismic activity.
  No one has said anything about it on the Flux, though.",
 	"Gluon: Hmm... *Glrp*. The walls are only trembling. At least they aren't 
  screaming yet.",
-	"Dullahan: Huh?",
+	"Vern: Huh?",
 	"Gluon: *Blrp*"
 	]
 # Called when the node enters the scene tree for the first time.

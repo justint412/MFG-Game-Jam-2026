@@ -9,13 +9,13 @@ signal dialogue_finished
 
 const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
-	"Dullahan: Ah. That's a lot of lasers.", #SHOULD BE VERN
+	"Vern: Ah. That's a lot of lasers.", 
 	"Gluon: I don't want to be microwaved. *Blrp*",
-	"Dullahan: I'll figure it out, just sit tight and-", #SHOULD BE VERN
-	"Dullahan: ...", # ACTUALLY DULLAHAN
-	"Dullahan: H-Huh?! Is that...?", #SHOULD BE VERN
+	"Vern: I'll figure it out, just sit tight and-", 
+	"Dullahan: ...", 
+	"Vern: H-Huh?! Is that...?", 
 	"Gluon: Dullahan.",
-	"Dullahan: I'll deactivate the lasers. Hold it off!" #SHOULD BE VERN
+	"Vern: I'll deactivate the lasers. Hold it off!" 
 	]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

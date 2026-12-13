@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0khwndhdplse"]
 
 [ext_resource type="PackedScene" uid="uid://cp11u2r6hl12l" path="res://assets/sprites/environment/cityskyline/city_skyline_backround.tscn" id="1_iwryf"]
+[ext_resource type="Script" uid="uid://cpjs53cqdjwd4" path="res://scenes/levels/test_arena.gd" id="1_ke48o"]
 [ext_resource type="PackedScene" uid="uid://c1fx2tqb77jhq" path="res://scenes/actors/player/player.tscn" id="2_6n88a"]
 [ext_resource type="PackedScene" uid="uid://bt358ubmnghxo" path="res://scenes/actors/boss/boss.tscn" id="2_og7a8"]
 [ext_resource type="Script" uid="uid://dx81r21elo8im" path="res://scenes/actors/boss/boss_timeline_entry.gd" id="3_knnkj"]
@@ -365,6 +366,7 @@ size = Vector2(200, 16)
 size = Vector2(269, 18.732422)
 
 [node name="TestArena" type="Node2D" unique_id=1117758012]
+script = ExtResource("1_ke48o")
 
 [node name="CitySkylineBackround" parent="." unique_id=1595820743 instance=ExtResource("1_iwryf")]
 position = Vector2(0, -40)

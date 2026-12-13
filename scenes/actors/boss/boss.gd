@@ -7,6 +7,10 @@ extends CharacterBody2D
 @onready var hit_flash_component: HitFlashComponent = $HitFlashComponent
 
 signal boss_died
+signal phase_change(new_phase)
+
+var current_phase = 1
+
 
 ## health signals
 func _ready() -> void:
@@ -35,3 +39,7 @@ func move_to (target: Vector2, seconds: float) -> void:
 	_move_tween = create_tween()
 	_move_tween.tween_property(self, "global_position", target, seconds) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		
+func _change_phase():
+	current_phase += 1
+	phase_change.emit(current_phase)

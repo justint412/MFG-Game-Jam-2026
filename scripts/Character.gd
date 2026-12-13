@@ -3,7 +3,8 @@ extends Node
 
 enum Name {
 	GLUON,
-	DULLAHAN
+	DULLAHAN,
+	VERN
 }
 
 const CHARACTER_DETAILS : Dictionary = {
@@ -18,6 +19,12 @@ const CHARACTER_DETAILS : Dictionary = {
 		"designation": "thing",
 		"offset": Vector2(15, 20),
 		"sprite_frames": preload("res://scenes/actors/boss/dullahan.png")
+	},
+	Name.VERN: {
+		"name": "Vern",
+		"designation": "thing",
+		"offset": Vector2(0,0),
+		"sprite_frames": preload("res://scenes/actors/Vern.png")
 	}
 }
 

@@ -1,4 +1,5 @@
 extends Control
+@onready var test_arena: Node2D = $"../.."
 
 @export var boss: Boss
 
@@ -20,6 +21,8 @@ func _on_quit_pressed() -> void:
 
 
 func _on_boss_died() -> void:
+	await get_parent().get_parent().play_after_fight_dialogue()
+	
 	show()
 	pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().paused = true

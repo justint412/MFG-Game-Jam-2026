@@ -10,7 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://cmogrhx4pjitu" path="res://assets/audio/music/test_music/vn mode_test.ogg" id="8_h43j8"]
 [ext_resource type="PackedScene" uid="uid://y5d8hxg8vk7b" path="res://scenes/ui/pause_menu.tscn" id="9_26ss0"]
 
-[node name="MainScene" type="Node2D" unique_id=152626342]
+[node name="MainScene2" type="Node2D" unique_id=152626342]
 process_mode = 2
 script = ExtResource("1_x0rri")
 

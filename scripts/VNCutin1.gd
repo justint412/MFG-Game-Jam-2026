@@ -8,9 +8,9 @@ var dialogue_index : int = 0
 
 const dialogue_lines : Array[String] = [
 	#REPLACE LINES OF DIALOGUE HERE
-	"Dullahan: *Crackle Crackle* -Ello? Sorry, had to grab my Machline package.",
+	"Vern: *Crackle Crackle* -Ello? Sorry, had to grab my Machline package.",
 	"Gluon: *Blrp* I'm in the lab. Are you sure this is a shortcut?",
-	"Dullahan: Yeah..! I think? Well, it depends on whether you reach the
+	"Vern: Yeah..! I think? Well, it depends on whether you reach the
  courier platform in time, so... Giddy up! Er, or... Hop to it?"
 	]
 # Called when the node enters the scene tree for the first time.
